@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Our Faculty | Excellent Couching Classes</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --primary: #0A2647;
+      --secondary: #F5F7FA;
+      --primary-light: #144272;
+      --primary-dark: #061826;
+      --accent-gold: #FFB703;
+      --gray-mid: #4a5a6a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--secondary);
+      color: var(--primary);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 38, 71, 0.96);
+      backdrop-filter: blur(12px);
+      transition: 0.3s ease;
+      padding: 14px 0;
+      z-index: 1030;
+    }
+    .navbar-brand {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff !important;
+      letter-spacing: 0.5px;
+    }
+    .navbar-brand i { color: #fff; margin-right: 8px; }
+    .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      margin-left: 14px;
+      position: relative;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -5px;
+      width: 0%; height: 2px;
+      background: var(--secondary);
+      transition: 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, rgba(10,38,71,0.90), rgba(20,66,114,0.88)),
+        url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 55vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 120px 20px 80px;
+    }
+    .page-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      padding: 7px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .page-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+    .page-hero p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Section */
+    .section-padding { padding: 90px 0; }
+    .section-title { text-align: center; margin-bottom: 55px; }
+    .section-title h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+    }
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 70px; height: 3px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    .section-title p { color: var(--gray-mid); max-width: 600px; margin: 12px auto 0; }
+
+    /* Faculty Card */
+    .faculty-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.07);
+      transition: all 0.35s ease;
+      height: 100%;
+    }
+    .faculty-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 45px rgba(10,38,71,0.14);
+    }
+    .faculty-img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+    .faculty-card:hover .faculty-img { transform: scale(1.04); }
+    .faculty-body { padding: 22px 24px 28px; }
+    .faculty-body h4 { font-weight: 700; font-size: 1.15rem; margin-bottom: 4px; }
+    .faculty-role { color: var(--primary-light); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+    .faculty-qual { color: var(--gray-mid); font-size: 0.82rem; }
+    .faculty-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      background: var(--secondary);
+      color: var(--primary);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid rgba(10,38,71,0.1);
+    }
+
+    /* Department filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 45px;
+    }
+    .filter-btn {
+      background: white;
+      border: 2px solid rgba(10,38,71,0.15);
+      color: var(--primary);
+      border-radius: 50px;
+      padding: 8px 22px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 50px 0;
+    }
+    .strip-stat h3 { font-size: 2.4rem; font-weight: 800; margin-bottom: 4px; }
+    .strip-stat p { opacity: 0.85; font-size: 0.95rem; margin: 0; }
+
+    /* Values row */
+    .value-item {
+      background: white;
+      border-radius: 20px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 24px rgba(10,38,71,0.07);
+      transition: 0.3s;
+      height: 100%;
+    }
+    .value-item:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(10,38,71,0.12); }
+    .value-icon {
+      width: 60px; height: 60px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(115deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      border-radius: 30px;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .cta-box h2 { font-weight: 700; margin-bottom: 12px; }
+    .btn-main {
+      background: var(--secondary);
+      color: var(--primary);
+      border: none;
+      padding: 12px 30px;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: 0.4s ease;
+    }
+    .btn-main:hover { transform: translateY(-3px); background: #dfe6ee; color: var(--primary); }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #eef2f7;
+      padding: 60px 0 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer h5 {
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: white;
+      position: relative;
+      display: inline-block;
+    }
+    footer h5::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; left: 0;
+      width: 40px; height: 2px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+    footer a { color: #d1d9e6; text-decoration: none; transition: 0.2s; }
+    footer a:hover { color: white; padding-left: 5px; }
+    .social-icons a {
+      width: 38px; height: 38px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%; margin-right: 8px;
+      transition: 0.3s; color: #e0e7f0;
+    }
+    .social-icons a:hover { background: var(--primary-light); color: white; transform: translateY(-3px); }
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 25px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #b8c4d4;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero h1 { font-size: 2.2rem; }
+      .section-padding { padding: 60px 0; }
+      .section-title h2 { font-size: 1.9rem; }
+      .stats-strip .col-6 { margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html"><i class="fa-solid fa-graduation-cap"></i>Excellent Coaching</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="./course.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./faculty.html">Faculty</a></li>
+          <li class="nav-item"><a class="nav-link" href="./success.html">Success</a></li>
+          <li class="nav-item"><a class="nav-link" href="./downloads.html">Downloads</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div data-aos="fade-up">
+      <div class="page-badge"><i class="fa-regular fa-compass me-1"></i> You are viewing: <strong>Faculty</strong></div>
+      <h1>Meet Our Expert Faculty</h1>
+      <p>Passionate educators with years of experience, dedicated to shaping your academic future.</p>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3 strip-stat" data-aos="fade-up">
+          <h3>42+</h3><p>Expert Teachers</p>
+        </div>
+        <div class="col-6 col-md-3 strip-stat" data-aos="fade-up" data-aos-delay="100">
+          <h3>15+</h3><p>Years of Teaching</p>
+        </div>
+        <div class="col-6 col-md-3 strip-stat" data-aos="fade-up" data-aos-delay="200">
+          <h3>98%</h3><p>Student Satisfaction</p>
+        </div>
+        <div class="col-6 col-md-3 strip-stat" data-aos="fade-up" data-aos-delay="300">
+          <h3>10+</h3><p>Subjects Covered</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Grid -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Our Teaching Team</h2>
+        <p>Highly qualified, experienced, and student-focused educators across all departments.</p>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">All Faculty</button>
+        <button class="filter-btn" data-filter="science">Science</button>
+        <button class="filter-btn" data-filter="commerce">Commerce</button>
+        <button class="filter-btn" data-filter="maths">Mathematics</button>
+        <button class="filter-btn" data-filter="language">Languages</button>
+        <button class="filter-btn" data-filter="tech">Technology</button>
+      </div>
+
+      <div class="row g-4" id="facultyGrid">
+
+        <!-- Dr. Sana Khalid -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="science" data-aos="zoom-in">
+          <div class="faculty-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Minatozaki_Sana_160706_Nature_Collection.jpg" class="faculty-img" alt="Dr. Sana Khalid">
+            <div class="faculty-body">
+              <h4>Dr. Sana Khalid</h4>
+              <p class="faculty-role">Head of Science Faculty</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>PhD Physics | 12+ Years Experience</p>
+              <div class="faculty-tags">
+                <span class="tag">Physics</span>
+                <span class="tag">Chemistry</span>
+                <span class="tag">MDCAT Prep</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mr. Rizwan Ahmed -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="maths" data-aos="zoom-in" data-aos-delay="100">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Mr. Rizwan Ahmed">
+            <div class="faculty-body">
+              <h4>Mr. Rizwan Ahmed</h4>
+              <p class="faculty-role">Mathematics & Statistics Expert</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>M.Sc Mathematics | Awarded Teacher</p>
+              <div class="faculty-tags">
+                <span class="tag">Algebra</span>
+                <span class="tag">Calculus</span>
+                <span class="tag">Statistics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ms. Fatima Zafar -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="commerce" data-aos="zoom-in" data-aos-delay="200">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Ms. Fatima Zafar">
+            <div class="faculty-body">
+              <h4>Ms. Fatima Zafar</h4>
+              <p class="faculty-role">Commerce & Economics Head</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>MBA Finance | Gold Medalist</p>
+              <div class="faculty-tags">
+                <span class="tag">Accounting</span>
+                <span class="tag">Economics</span>
+                <span class="tag">Business Law</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mr. Hamid Raza -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="language" data-aos="zoom-in">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1534308143481-c55f00be8bd7?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Mr. Hamid Raza">
+            <div class="faculty-body">
+              <h4>Mr. Hamid Raza</h4>
+              <p class="faculty-role">English & Language Head</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>MA English | IELTS Trainer</p>
+              <div class="faculty-tags">
+                <span class="tag">English</span>
+                <span class="tag">IELTS</span>
+                <span class="tag">Writing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mr. Tariq Mehmood -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="maths" data-aos="zoom-in" data-aos-delay="100">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Mr. Tariq Mehmood">
+            <div class="faculty-body">
+              <h4>Mr. Tariq Mehmood</h4>
+              <p class="faculty-role">Senior Mathematics Instructor</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>M.Phil Mathematics | 10+ Yrs</p>
+              <div class="faculty-tags">
+                <span class="tag">Trigonometry</span>
+                <span class="tag">ECAT Prep</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ms. Nadia Imran -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="science" data-aos="zoom-in" data-aos-delay="200">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Ms. Nadia Imran">
+            <div class="faculty-body">
+              <h4>Ms. Nadia Imran</h4>
+              <p class="faculty-role">Biology & Pre-Medical Expert</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>M.Sc Zoology | MDCAT Specialist</p>
+              <div class="faculty-tags">
+                <span class="tag">Biology</span>
+                <span class="tag">Botany</span>
+                <span class="tag">MDCAT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mr. Bilal Hassan -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="tech" data-aos="zoom-in">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Mr. Bilal Hassan">
+            <div class="faculty-body">
+              <h4>Mr. Bilal Hassan</h4>
+              <p class="faculty-role">Web Development & Tech Lead</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>BS Computer Science | 8+ Yrs</p>
+              <div class="faculty-tags">
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">React</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ms. Amna Sheikh -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="language" data-aos="zoom-in" data-aos-delay="100">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Ms. Amna Sheikh">
+            <div class="faculty-body">
+              <h4>Ms. Amna Sheikh</h4>
+              <p class="faculty-role">Urdu & Arabic Instructor</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>MA Urdu | Arabic Diploma</p>
+              <div class="faculty-tags">
+                <span class="tag">Urdu</span>
+                <span class="tag">Arabic</span>
+                <span class="tag">Tajweed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mr. Kamran Ali -->
+        <div class="col-md-6 col-lg-4 faculty-item" data-dept="commerce" data-aos="zoom-in" data-aos-delay="200">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=1000&auto=format&fit=crop" class="faculty-img" alt="Mr. Kamran Ali">
+            <div class="faculty-body">
+              <h4>Mr. Kamran Ali</h4>
+              <p class="faculty-role">Business Studies & CA Foundation</p>
+              <p class="faculty-qual"><i class="fa-solid fa-graduation-cap me-1"></i>ACCA | CFA Level 2 | 9+ Yrs</p>
+              <div class="faculty-tags">
+                <span class="tag">CA Foundation</span>
+                <span class="tag">Tax</span>
+                <span class="tag">Finance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Our Faculty -->
+  <section class="section-padding pt-0">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>What Makes Our Faculty Special</h2>
+        <p>More than just teaching — mentoring, guiding, and inspiring students every step of the way.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up">
+          <div class="value-item text-center">
+            <div class="value-icon mx-auto"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h5 class="fw-bold mb-2">Concept-First Teaching</h5>
+            <p class="small text-muted">We build strong foundations before advancing to complex topics.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="value-item text-center">
+            <div class="value-icon mx-auto"><i class="fa-solid fa-comments"></i></div>
+            <h5 class="fw-bold mb-2">Doubt Sessions</h5>
+            <p class="small text-muted">Regular one-on-one sessions to clear every student's confusion.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="value-item text-center">
+            <div class="value-icon mx-auto"><i class="fa-solid fa-chart-line"></i></div>
+            <h5 class="fw-bold mb-2">Progress Tracking</h5>
+            <p class="small text-muted">Regular assessments with detailed performance feedback for each student.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="value-item text-center">
+            <div class="value-icon mx-auto"><i class="fa-solid fa-heart"></i></div>
+            <h5 class="fw-bold mb-2">Student-Centric</h5>
+            <p class="small text-muted">Every student matters — personalized attention and care guaranteed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container mb-5" data-aos="zoom-in">
+    <div class="cta-box">
+      <h2>Want to Learn from the Best?</h2>
+      <p class="mb-4 opacity-75">Enroll today and get taught by Pakistan's most dedicated couching faculty.</p>
+      <a href="./course.html" class="btn btn-main">Browse Courses</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="fa-solid fa-graduation-cap me-2"></i>Excellent Couching</h5>
+          <p class="mt-4" style="color:#cbd5e6;">Your stepping stone to academic brilliance and career success.</p>
+        </div>
+        <div class="col-lg-4">
+          <h5>Navigate</h5>
+          <ul class="list-unstyled mt-4">
+            <li class="mb-2"><a href="./index.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Home</a></li>
+            <li class="mb-2"><a href="./about.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>About</a></li>
+            <li class="mb-2"><a href="./courses.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Courses</a></li>
+            <li class="mb-2"><a href="./contact.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Contact</a></li>
+            <li class="mb-2"><a href="./downloads.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Downloads</a></li>
+            <li class="mb-2"><a href="./faculty.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Faculty</a></li>
+            <li class="mb-2"><a href="./success.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Success</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>Connect</h5>
+          <ul class="list-unstyled mt-4">
+            <li class="mb-2"><i class="fa-solid fa-location-dot me-2"></i>Karachi, Pakistan</li>
+            <li class="mb-2"><i class="fa-regular fa-envelope me-2"></i>contact@excellentcouching.com</li>
+            <li class="mb-2"><i class="fa-solid fa-phone me-2"></i>+92 300 123 4567</li>
+          </ul>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2026 Excellent Couching Coaching Classes — Shaping Tomorrow's Leaders</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, easing: 'ease-in-out' });
+
+    $(document).ready(function () {
+      // Filter functionality
+      $('.filter-btn').on('click', function () {
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+        const filter = $(this).data('filter');
+        if (filter === 'all') {
+          $('.faculty-item').fadeIn(300);
+        } else {
+          $('.faculty-item').each(function () {
+            if ($(this).data('dept') === filter) {
+              $(this).fadeIn(300);
+            } else {
+              $(this).fadeOut(200);
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

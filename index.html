@@ -1,0 +1,550 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excellent Couching Classes</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    :root{
+      --primary:#0A2647;
+      --secondary:#F5F7FA;
+      --primary-light:#144272;
+      --primary-dark:#061826;
+      --secondary-dark:#dfe6ee;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:var(--secondary);
+      color:var(--primary);
+      overflow-x:hidden;
+    }
+
+    /* Navbar */
+    .navbar{
+      background:rgba(10, 38, 71, 0.95);
+      backdrop-filter: blur(10px);
+      transition:0.4s ease;
+      padding:14px 0;
+    }
+
+    .navbar-brand{
+      font-size:1.7rem;
+      font-weight:700;
+      color:#fff !important;
+      letter-spacing:0.5px;
+    }
+
+    .navbar-brand i{
+      color:var(--secondary);
+      margin-right:8px;
+    }
+
+    .nav-link{
+      color:#fff !important;
+      font-weight:500;
+      margin-left:14px;
+      position:relative;
+      transition:0.3s ease;
+    }
+
+.nav-link::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:var(--secondary);
+  transition:0.3s ease;
+}
+
+/* Hover + Active dono */
+.nav-link:hover::after,
+.nav-link.active::after{
+  width:100%;
+}
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      background:
+        linear-gradient(rgba(10,38,71,0.78), rgba(10,38,71,0.78)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      color:#fff;
+      position:relative;
+    }
+
+    .hero h1{
+      font-size:3.4rem;
+      font-weight:700;
+      line-height:1.2;
+    }
+
+    .hero p{
+      font-size:1.1rem;
+      margin:20px 0 30px;
+      color:#f1f1f1;
+      max-width:600px;
+    }
+
+    .btn-main{
+      background:var(--secondary);
+      color:var(--primary);
+      border:none;
+      padding:12px 28px;
+      font-weight:600;
+      border-radius:50px;
+      transition:0.4s ease;
+    }
+
+    .btn-main:hover{
+      transform:translateY(-4px);
+      background:var(--secondary-dark);
+      color:var(--primary);
+    }
+
+    .search-box{
+      background:#fff;
+      border-radius:60px;
+      padding:8px;
+      display:flex;
+      align-items:center;
+      max-width:550px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.15);
+      margin-top:25px;
+    }
+
+    .search-box input{
+      border:none;
+      outline:none;
+      flex:1;
+      padding:12px 18px;
+      border-radius:50px;
+    }
+
+    .search-box button{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      transition:0.3s ease;
+    }
+
+    .search-box button:hover{
+      background:var(--primary-light);
+    }
+
+    /* Section */
+    .section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:2.4rem;
+      font-weight:700;
+      color:var(--primary);
+    }
+
+    .section-title p{
+      color:#4a5a6a;
+      max-width:700px;
+      margin:auto;
+    }
+
+    /* Cards */
+    .course-card, .feature-card{
+      background:#fff;
+      border:none;
+      border-radius:20px;
+      padding:30px;
+      text-align:center;
+      transition:0.4s ease;
+      height:100%;
+      box-shadow:0 10px 25px rgba(10,38,71,0.08);
+    }
+
+    .course-card:hover, .feature-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 18px 35px rgba(10,38,71,0.15);
+    }
+
+    .course-card i, .feature-card i{
+      font-size:2.3rem;
+      color:var(--primary);
+      margin-bottom:18px;
+    }
+
+    .course-card h4, .feature-card h4{
+      font-weight:600;
+      margin-bottom:10px;
+    }
+
+    /* About */
+    .about-img{
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(10,38,71,0.15);
+    }
+
+    .about-img img{
+      width:100%;
+      transition:0.5s ease;
+    }
+
+    .about-img:hover img{
+      transform:scale(1.05);
+    }
+
+    /* CTA */
+    .cta{
+      background:linear-gradient(135deg,var(--primary),var(--primary-light));
+      color:#fff;
+      border-radius:30px;
+      padding:60px 40px;
+      text-align:center;
+    }
+
+    .cta h2{
+      font-weight:700;
+      margin-bottom:15px;
+    }
+
+    /* Footer */
+    footer{
+      background:var(--primary-dark);
+      color:#fff;
+      padding:60px 0 20px;
+    }
+
+    footer h5{
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    footer a{
+      color:#dfe6ee;
+      text-decoration:none;
+      transition:0.3s ease;
+    }
+
+    footer a:hover{
+      color:#fff;
+      padding-left:5px;
+    }
+
+    .social-icons a{
+      width:40px;
+      height:40px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,0.08);
+      border-radius:50%;
+      margin-right:8px;
+      transition:0.3s ease;
+    }
+
+    .social-icons a:hover{
+      background:#fff;
+      color:var(--primary);
+    }
+
+    .copyright{
+      border-top:1px solid rgba(255,255,255,0.1);
+      margin-top:30px;
+      padding-top:20px;
+      text-align:center;
+      font-size:0.9rem;
+    }
+
+    /* Responsive */
+    @media(max-width:991px){
+      .hero{
+        text-align:center;
+      }
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+      .search-box{
+        margin:25px auto 0;
+      }
+    }
+
+    @media(max-width:576px){
+      .hero h1{
+        font-size:2rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .search-box{
+        flex-direction:column;
+        border-radius:20px;
+        gap:10px;
+      }
+
+      .search-box input{
+        width:100%;
+      }
+
+      .search-box button{
+        width:100%;
+        border-radius:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="fa-solid fa-graduation-cap"></i>Excellent Coaching</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="./index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link " href="./about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="./course.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="./faculty.html">Faculty</a></li>
+          <li class="nav-item"><a class="nav-link" href="./success.html">Success</a></li>
+          <li class="nav-item"><a class="nav-link" href="./downloads.html">Downloads</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8" data-aos="fade-right">
+          <h1>Shape Your Future With Quality Education</h1>
+          <p>
+            Join Excellent Couching Classes and unlock academic excellence with expert faculty,
+            structured courses, and a result-driven learning environment.
+          </p>
+
+          <a href="./course.html" class="btn btn-main">Explore Courses</a>
+
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search courses e.g. Commerce, Mathematics...">
+            <button onclick="filterCourses()"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Popular Course Streams</h2>
+        <p>Explore our professionally designed courses tailored for academic success and competitive excellence.</p>
+      </div>
+
+      <div class="row g-4" id="courseContainer">
+        <div class="col-md-6 col-lg-3 course-item" data-name="commerce" data-aos="zoom-in">
+          <div class="course-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h4>Commerce</h4>
+            <p>Accounting, Economics, Business Studies and more.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 course-item" data-name="mathematics" data-aos="zoom-in" data-aos-delay="100">
+          <div class="course-card">
+            <i class="fa-solid fa-square-root-variable"></i>
+            <h4>Mathematics</h4>
+            <p>Algebra, Calculus, Geometry and advanced concepts.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 course-item" data-name="languages" data-aos="zoom-in" data-aos-delay="200">
+          <div class="course-card">
+            <i class="fa-solid fa-language"></i>
+            <h4>Languages</h4>
+            <p>English, Urdu, Arabic with grammar and fluency.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 course-item" data-name="science" data-aos="zoom-in" data-aos-delay="300">
+          <div class="course-card">
+            <i class="fa-solid fa-flask"></i>
+            <h4>Science</h4>
+            <p>Physics, Chemistry, Biology with practical concepts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Preview -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Students Learning">
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <h2 class="fw-bold mb-4">Why Students Choose Excellent Couching</h2>
+          <p class="mb-4">
+            We combine expert teaching, personalized attention, and a structured curriculum
+            to help students achieve outstanding academic performance.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="feature-card">
+                <i class="fa-solid fa-user-graduate"></i>
+                <h4>Expert Faculty</h4>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="feature-card">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <h4>Smart Learning</h4>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="feature-card">
+                <i class="fa-solid fa-trophy"></i>
+                <h4>Top Results</h4>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="feature-card">
+                <i class="fa-solid fa-coins"></i>
+                <h4>Affordable Fees</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="cta" data-aos="zoom-in">
+        <h2>Start Your Learning Journey Today</h2>
+        <p class="mb-4">Enroll now and take the first step toward academic excellence and a Excellent Couching.</p>
+        <a href="#" class="btn btn-main">Get Admission</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>Excellent Couching</h5>
+          <p>Empowering students with quality education, expert guidance, and result-driven learning.</p>
+        </div>
+
+        <div class="col-lg-4">
+          <h5>Quick Links</h5>
+          <p><a href="index.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Home</a></p>
+          <p><a href="about.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>About</a></p>
+          <p><a href="course.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Courses</a></p>
+          <p><a href="contact.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Contact</a></p>
+            <p><a href="downloads.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Downloads</a></p>
+          <p><a href="faculty.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Faculty</a></p>
+          <p><a href="success.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Success</a></p>
+        </div>
+
+        <div class="col-lg-4">
+          <h5>Contact Info</h5>
+          <p><i class="fa-solid fa-location-dot me-2"></i>Karachi, Pakistan</p>
+          <p><i class="fa-solid fa-envelope me-2"></i>contact@excellentcouching.com</p>
+          <p><i class="fa-solid fa-phone me-2"></i>+92 300 1234567</p>
+
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2026 Excellent Couching Classes. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+
+    function filterCourses() {
+      let input = document.getElementById("searchInput").value.toLowerCase();
+      let items = document.querySelectorAll(".course-item");
+
+      items.forEach(item => {
+        let name = item.getAttribute("data-name");
+        if (name.includes(input)) {
+          item.style.display = "block";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

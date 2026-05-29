@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Downloads | Excellent Couching Classes</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- jsPDF for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- docx.js for DOCX generation -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
+  <!-- FileSaver for saving blobs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0A2647; --primary-light: #144272; --primary-dark: #061826;
+      --secondary: #F5F7FA; --accent-gold: #FFB703; --gray-mid: #4a5a6a;
+      --success: #22c55e; --danger: #ef4444; --warning: #f59e0b;
+      --card-bg: #fff; --body-bg: #F5F7FA; --text: #0A2647; --border: rgba(10,38,71,0.12);
+      --shadow: 0 10px 30px rgba(10,38,71,0.10);
+    }
+    [data-theme="dark"] {
+      --secondary: #0d1b2a; --card-bg: #132238; --body-bg: #0d1b2a;
+      --text: #e0eaf6; --border: rgba(255,255,255,0.10); --gray-mid: #8faabf;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--body-bg); color: var(--text); overflow-x: hidden; transition: background 0.4s, color 0.4s; }
+    .navbar { background: rgba(10,38,71,0.96); backdrop-filter: blur(12px); padding: 14px 0; z-index: 1030; }
+    .navbar-brand { font-size: 1.7rem; font-weight: 700; color: #fff !important; }
+    .navbar-brand i { color: #fff; margin-right: 8px; }
+    .nav-link { color: #fff !important; font-weight: 500; margin-left: 14px; position: relative; transition: 0.3s; font-size: 0.95rem; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 0%; height: 2px; background: var(--accent-gold); transition: 0.3s; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .dark-toggle { background: rgba(255,255,255,0.15); border: none; border-radius: 50px; padding: 6px 14px; color: #fff; font-size: 0.85rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 6px; }
+    .dark-toggle:hover { background: rgba(255,255,255,0.25); }
+    .page-hero { background: linear-gradient(135deg, rgba(10,38,71,0.92), rgba(20,66,114,0.90)), url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; min-height: 55vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 120px 20px 80px; }
+    .page-badge { display: inline-block; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); padding: 7px 22px; border-radius: 50px; font-size: 0.85rem; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.25); }
+    .page-hero h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 15px; }
+    .page-hero p { font-size: 1.1rem; opacity: 0.9; max-width: 650px; margin: 0 auto; }
+    .stats-section { background: var(--primary); padding: 50px 0; }
+    .stat-card { text-align: center; color: white; }
+    .stat-card .number { font-size: 2.6rem; font-weight: 800; color: var(--accent-gold); line-height: 1; }
+    .stat-card .label { font-size: 0.9rem; opacity: 0.85; margin-top: 6px; }
+    .section-padding { padding: 90px 0; }
+    .section-title { text-align: center; margin-bottom: 55px; }
+    .section-title h2 { font-size: 2.4rem; font-weight: 700; color: var(--text); position: relative; display: inline-block; padding-bottom: 12px; }
+    .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 70px; height: 3px; background: var(--primary); border-radius: 4px; }
+    [data-theme="dark"] .section-title h2::after { background: var(--accent-gold); }
+    .section-title p { color: var(--gray-mid); max-width: 600px; margin: 12px auto 0; }
+    .cat-box { background: var(--card-bg); border-radius: 20px; padding: 28px 20px; text-align: center; box-shadow: var(--shadow); cursor: pointer; transition: 0.35s; border: 2px solid transparent; }
+    .cat-box:hover, .cat-box.active { border-color: var(--primary); transform: translateY(-5px); }
+    [data-theme="dark"] .cat-box:hover, [data-theme="dark"] .cat-box.active { border-color: var(--accent-gold); }
+    .cat-box i { font-size: 2rem; color: var(--primary); margin-bottom: 12px; display: block; }
+    [data-theme="dark"] .cat-box i { color: var(--accent-gold); }
+    .cat-box span { font-weight: 600; font-size: 0.9rem; }
+    .cat-box small { display: block; color: var(--gray-mid); font-size: 0.78rem; margin-top: 4px; }
+    .filter-bar-wrapper { position: sticky; top: 70px; z-index: 100; background: var(--body-bg); padding: 18px 0 12px; border-bottom: 1px solid var(--border); transition: background 0.4s; }
+    .search-box { position: relative; max-width: 480px; }
+    .search-box input { width: 100%; padding: 12px 20px 12px 48px; border: 2px solid var(--border); border-radius: 50px; font-size: 0.92rem; font-family: 'Poppins', sans-serif; background: var(--card-bg); color: var(--text); transition: 0.3s; }
+    .search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(10,38,71,0.08); }
+    .search-box i { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: var(--gray-mid); }
+    .search-clear { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--gray-mid); display: none; }
+    .filter-select { padding: 10px 16px; border: 2px solid var(--border); border-radius: 50px; font-size: 0.85rem; font-family: 'Poppins', sans-serif; background: var(--card-bg); color: var(--text); cursor: pointer; transition: 0.3s; }
+    .filter-select:focus { outline: none; border-color: var(--primary); }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 35px; }
+    .cat-tab { background: var(--card-bg); border: 2px solid var(--border); color: var(--text); border-radius: 50px; padding: 8px 22px; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+    .cat-tab:hover, .cat-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .download-card { background: var(--card-bg); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); transition: 0.35s ease; display: flex; align-items: flex-start; gap: 16px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    .download-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); opacity: 0; transition: 0.3s; }
+    .download-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(10,38,71,0.15); }
+    .download-card:hover::before { opacity: 1; }
+    .file-icon { width: 56px; height: 56px; min-width: 56px; background: var(--secondary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--primary); transition: 0.3s; }
+    [data-theme="dark"] .file-icon { background: rgba(255,255,255,0.07); color: var(--accent-gold); }
+    .download-card:hover .file-icon { background: var(--primary); color: white; }
+    .file-info { flex: 1; min-width: 0; }
+    .file-info h5 { font-weight: 700; font-size: 0.97rem; margin-bottom: 3px; color: var(--text); }
+    .file-info p { color: var(--gray-mid); font-size: 0.82rem; margin: 0; }
+    .file-meta { font-size: 0.77rem; color: #8a9ab0; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .file-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    .badge-trending { background: linear-gradient(135deg, #ff6b35, #f7c59f); color: white; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+    .badge-new { background: linear-gradient(135deg, #22c55e, #4ade80); color: white; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+    .badge-popular { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+    .badge-hot { background: linear-gradient(135deg, #ef4444, #f97316); color: white; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+    .stars { color: var(--accent-gold); font-size: 0.75rem; }
+    .dl-count { font-size: 0.77rem; color: var(--gray-mid); }
+    .fav-btn { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #ccc; transition: 0.3s; padding: 4px; }
+    .fav-btn.active, .fav-btn:hover { color: #ef4444; transform: scale(1.2); }
+    .btn-download { background: var(--primary); color: white; border: none; border-radius: 50px; padding: 9px 18px; font-size: 0.82rem; font-weight: 600; transition: 0.3s; white-space: nowrap; cursor: pointer; }
+    .btn-download:hover { background: var(--primary-light); color: white; transform: scale(1.03); }
+    .btn-details { background: transparent; color: var(--primary); border: 2px solid var(--primary); border-radius: 50px; padding: 7px 14px; font-size: 0.78rem; font-weight: 600; transition: 0.3s; cursor: pointer; white-space: nowrap; }
+    .btn-details:hover { background: var(--primary); color: white; }
+    [data-theme="dark"] .btn-details { color: var(--accent-gold); border-color: var(--accent-gold); }
+    [data-theme="dark"] .btn-details:hover { background: var(--accent-gold); color: var(--primary); }
+    .recent-item { background: var(--card-bg); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; font-size: 0.85rem; border: 1px solid var(--border); }
+    .recent-item i { color: var(--primary); font-size: 1.1rem; }
+    [data-theme="dark"] .recent-item i { color: var(--accent-gold); }
+    .info-box { background: var(--card-bg); border-radius: 24px; padding: 32px; box-shadow: var(--shadow); height: 100%; border: 1px solid var(--border); transition: 0.3s; }
+    .info-box:hover { transform: translateY(-4px); }
+    .info-box i { font-size: 2rem; color: var(--primary); margin-bottom: 14px; }
+    [data-theme="dark"] .info-box i { color: var(--accent-gold); }
+    .info-box h5 { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .info-box p { color: var(--gray-mid); font-size: 0.9rem; }
+    .modal-content { background: var(--card-bg); color: var(--text); border-radius: 24px; border: 1px solid var(--border); overflow: hidden; }
+    .modal-header { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border: none; padding: 24px 28px; }
+    .modal-title { font-weight: 700; font-size: 1.1rem; }
+    .modal-body { padding: 28px; }
+    .modal-footer { border-color: var(--border); padding: 16px 28px; }
+    .detail-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .detail-row:last-child { border: none; }
+    .detail-row i { width: 20px; color: var(--primary); text-align: center; }
+    [data-theme="dark"] .detail-row i { color: var(--accent-gold); }
+    .detail-label { font-weight: 600; min-width: 130px; }
+    .detail-val { color: var(--gray-mid); }
+    .topic-tag { display: inline-block; background: var(--secondary); color: var(--primary); border-radius: 20px; padding: 4px 14px; font-size: 0.8rem; margin: 3px; border: 1px solid var(--border); }
+    [data-theme="dark"] .topic-tag { background: rgba(255,255,255,0.07); color: #afc8e0; }
+    .diff-badge { padding: 4px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .diff-easy { background: #dcfce7; color: #166534; }
+    .diff-medium { background: #fef3c7; color: #92400e; }
+    .diff-hard { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .diff-easy { background: #14532d; color: #86efac; }
+    [data-theme="dark"] .diff-medium { background: #78350f; color: #fcd34d; }
+    [data-theme="dark"] .diff-hard { background: #7f1d1d; color: #fca5a5; }
+    .btn-modal-dl { border-radius: 50px; font-weight: 600; font-size: 0.85rem; padding: 10px 20px; transition: 0.3s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-modal-pdf { background: #ef4444; color: white; }
+    .btn-modal-pdf:hover { background: #dc2626; transform: scale(1.03); }
+    .btn-modal-docx { background: #2563eb; color: white; }
+    .btn-modal-docx:hover { background: #1d4ed8; transform: scale(1.03); }
+    .btn-modal-preview { background: var(--secondary); color: var(--primary); border: 2px solid var(--border) !important; }
+    .btn-modal-preview:hover { background: var(--primary); color: white; }
+    .btn-modal-save { background: #22c55e; color: white; }
+    .btn-modal-save:hover { background: #16a34a; }
+    /* Generating spinner inside button */
+    .btn-generating { opacity: 0.75; cursor: not-allowed !important; }
+    .dl-progress { height: 6px; background: var(--secondary); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+    .dl-progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 3px; transition: width 0.8s ease; }
+    .preview-iframe-wrap { width: 100%; height: 400px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--border); }
+    .preview-placeholder { text-align: center; color: var(--gray-mid); }
+    .preview-placeholder i { font-size: 3rem; margin-bottom: 12px; color: var(--primary); }
+    [data-theme="dark"] .preview-placeholder i { color: var(--accent-gold); }
+    .empty-state { text-align: center; padding: 80px 20px; }
+    .empty-state i { font-size: 4rem; color: var(--gray-mid); margin-bottom: 20px; display: block; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .empty-state h4 { font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .empty-state p { color: var(--gray-mid); }
+    .cta-box { background: linear-gradient(115deg, var(--primary) 0%, var(--primary-light) 100%); color: white; border-radius: 30px; padding: 60px 40px; text-align: center; }
+    .cta-box h2 { font-weight: 700; margin-bottom: 12px; }
+    .btn-main { background: var(--secondary); color:#dfe6ee ; border: none; padding: 12px 30px; font-weight: 600; border-radius: 50px; transition: 0.4s ease; text-decoration: none; display: inline-block; }
+    .btn-main:hover { transform: translateY(-3px); background: #dfe6ee; color: var(--primary); }
+    footer { background: var(--primary-dark); color: #eef2f7; padding: 60px 0 20px; border-top: 1px solid rgba(255,255,255,0.05); }
+    footer h5 { font-weight: 600; margin-bottom: 20px; color: white; position: relative; display: inline-block; }
+    footer h5::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 40px; height: 2px; background: var(--accent-gold); border-radius: 2px; }
+    footer a { color: #d1d9e6; text-decoration: none; transition: 0.2s; }
+    footer a:hover { color: white; padding-left: 5px; }
+    .social-icons a { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); border-radius: 50%; margin-right: 8px; transition: 0.3s; color: #e0e7f0; }
+    .social-icons a:hover { background: var(--primary-light); color: white; transform: translateY(-3px); }
+    .copyright { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 25px; text-align: center; font-size: 0.9rem; color: #b8c4d4; margin-top: 30px; }
+    #backToTop { position: fixed; bottom: 30px; right: 30px; width: 46px; height: 46px; background: var(--primary); color: white; border: none; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 9999; box-shadow: 0 6px 20px rgba(10,38,71,0.3); transition: 0.3s; }
+    #backToTop:hover { background: var(--primary-light); transform: translateY(-3px); }
+    #backToTop.show { display: flex; }
+    .ripple { position: relative; overflow: hidden; }
+    .ripple-effect { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); animation: ripple-anim 0.6s linear; pointer-events: none; }
+    @keyframes ripple-anim { 0% { width:0;height:0;opacity:0.8;transform:translate(-50%,-50%) scale(0); } 100% { width:200px;height:200px;opacity:0;transform:translate(-50%,-50%) scale(1); } }
+    @media (max-width: 768px) {
+      .page-hero h1 { font-size: 2.2rem; }
+      .section-padding { padding: 60px 0; }
+      .section-title h2 { font-size: 1.9rem; }
+      .download-card { flex-direction: column; }
+      .file-actions { flex-direction: row; flex-wrap: wrap; width: 100%; }
+      .filter-bar-wrapper { position: relative; top: 0; }
+    }
+    @media (max-width: 576px) { .page-hero h1 { font-size: 1.8rem; } .stat-card .number { font-size: 2rem; } }
+    .tooltip-inner { font-family: 'Poppins', sans-serif; font-size: 0.8rem; }
+    .featured-banner { background: linear-gradient(135deg, #FFB703 0%, #FF8C00 100%); color: var(--primary); border-radius: 20px; padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+    .featured-banner h5 { font-weight: 700; margin: 0; font-size: 1.05rem; }
+    .featured-banner p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.85; }
+    .featured-banner .btn-featured { background: var(--primary); color: white; border: none; border-radius: 50px; padding: 9px 20px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+    .featured-banner .btn-featured:hover { background: var(--primary-dark); transform: scale(1.04); }
+    .featured-tag { background: white; color: #FF8C00; font-size: 0.72rem; font-weight: 700; border-radius: 10px; padding: 2px 10px; display: inline-block; margin-bottom: 6px; }
+    .highlight { background: #fff3cd; border-radius: 3px; padding: 0 2px; }
+    [data-theme="dark"] .highlight { background: #92400e; color: white; }
+    .sidebar-title { font-weight: 700; font-size: 1rem; margin-bottom: 16px; color: var(--text); }
+    .popular-tag { background: var(--secondary); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; font-size: 0.8rem; cursor: pointer; transition: 0.3s; display: inline-block; margin: 3px; color: var(--text); }
+    .popular-tag:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .spin { animation: spin-anim 1s linear infinite; display: inline-block; }
+    @keyframes spin-anim { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html"><i class="fa-solid fa-graduation-cap"></i>Excellent Coaching</a>
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <button class="dark-toggle" id="darkToggle" onclick="toggleDark()">
+          <i class="fa-solid fa-moon" id="darkIcon"></i><span id="darkLabel">Dark</span>
+        </button>
+        <button class="navbar-toggler bg-light border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="./course.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="./faculty.html">Faculty</a></li>
+          <li class="nav-item"><a class="nav-link" href="./success.html">Success</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./downloads.html">Downloads</a></li>
+          <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div data-aos="fade-up">
+      <div class="page-badge"><i class="fa-solid fa-download me-1"></i> You are viewing: <strong>Downloads</strong></div>
+      <h1>Free Study Resources</h1>
+      <p>Download past papers, notes, syllabus guides, and exam schedules — all in one place.</p>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3" data-aos="fade-up"><div class="stat-card"><div class="number" data-target="15000">0</div><div class="label"><i class="fa-solid fa-download me-1"></i>Total Downloads</div></div></div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="80"><div class="stat-card"><div class="number" data-target="500">0</div><div class="label"><i class="fa-solid fa-book me-1"></i>Study Notes</div></div></div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="160"><div class="stat-card"><div class="number" data-target="120">0</div><div class="label"><i class="fa-solid fa-file-pdf me-1"></i>Past Papers</div></div></div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="240"><div class="stat-card"><div class="number" data-target="98">0</div><div class="label"><i class="fa-solid fa-star me-1"></i>Student Satisfaction %</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pb-0">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Resource Categories</h2>
+        <p>Browse by resource type to find exactly what you need.</p>
+      </div>
+      <div class="row g-3 mb-5" data-aos="fade-up">
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('all')"><i class="fa-solid fa-layer-group"></i><span>All Resources</span><small>26 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('pastpapers')"><i class="fa-solid fa-file-pdf"></i><span>Past Papers</span><small>4 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('notes')"><i class="fa-solid fa-book-open"></i><span>Notes</span><small>11 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('syllabus')"><i class="fa-solid fa-list-check"></i><span>Syllabus</span><small>2 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('schedule')"><i class="fa-regular fa-calendar-days"></i><span>Schedules</span><small>2 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('forms')"><i class="fa-regular fa-file-lines"></i><span>Forms</span><small>2 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('entrytest')"><i class="fa-solid fa-bullseye"></i><span>Entry Tests</span><small>3 files</small></div></div>
+        <div class="col-6 col-md-3"><div class="cat-box" onclick="filterByQuickCat('english')"><i class="fa-solid fa-language"></i><span>English / IELTS</span><small>2 files</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-4">
+    <div class="container">
+      <div class="filter-bar-wrapper" data-aos="fade-up">
+        <div class="container">
+          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+            <div class="search-box flex-grow-1">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" id="searchInput" placeholder="Search notes, past papers, subjects..." oninput="handleSearch(this)">
+              <i class="fa-solid fa-xmark search-clear" id="searchClear" onclick="clearSearch()"></i>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <select class="filter-select" id="filterSubject" onchange="applyFilters()">
+                <option value="all">All Subjects</option>
+                <option value="math">Mathematics</option>
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="biology">Biology</option>
+                <option value="english">English</option>
+                <option value="commerce">Commerce</option>
+                <option value="computer">Computer</option>
+                <option value="islamiat">Islamiat</option>
+              </select>
+              <select class="filter-select" id="filterClass" onchange="applyFilters()">
+                <option value="all">All Classes</option>
+                <option value="matric">Matric</option>
+                <option value="inter">Intermediate</option>
+                <option value="entrytest">Entry Test</option>
+                <option value="ielts">IELTS/SAT</option>
+              </select>
+              <select class="filter-select" id="filterType" onchange="applyFilters()">
+                <option value="all">All Types</option>
+                <option value="pdf">PDF</option>
+                <option value="docx">DOCX</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-banner mt-4" data-aos="fade-up">
+        <div>
+          <span class="featured-tag">⭐ FEATURED</span>
+          <h5>MDCAT Complete Preparation Bundle 2025</h5>
+          <p>5 years past papers + notes + syllabus in one package — 3,200+ students downloaded</p>
+        </div>
+        <button class="btn-featured ripple" onclick="generateAndDownloadPDF(3)"><i class="fa-solid fa-download me-1"></i>Free Download</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="cat-tabs" data-aos="fade-up" id="catTabsRow">
+            <button class="cat-tab active" data-cat="all">All</button>
+            <button class="cat-tab" data-cat="pastpapers">Past Papers</button>
+            <button class="cat-tab" data-cat="notes">Notes</button>
+            <button class="cat-tab" data-cat="syllabus">Syllabus</button>
+            <button class="cat-tab" data-cat="schedule">Schedules</button>
+            <button class="cat-tab" data-cat="forms">Forms</button>
+            <button class="cat-tab" data-cat="entrytest">Entry Tests</button>
+            <button class="cat-tab" data-cat="english">English/IELTS</button>
+          </div>
+          <div class="mb-3 d-flex align-items-center justify-content-between">
+            <small id="resultCount" style="color:var(--gray-mid)">Showing all 26 resources</small>
+            <small style="color:var(--gray-mid)"><i class="fa-solid fa-heart me-1" style="color:#ef4444"></i>Click ❤ to save favorites</small>
+          </div>
+          <div id="downloadsGrid"></div>
+          <div class="empty-state d-none" id="emptyState">
+            <i class="fa-solid fa-folder-open"></i>
+            <h4>No Resources Found</h4>
+            <p>Try a different search term or category.</p>
+            <button class="btn-download mt-3" onclick="clearSearch(); filterByQuickCat('all')">Show All Resources</button>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="mb-4" data-aos="fade-left">
+            <div class="info-box">
+              <div class="sidebar-title"><i class="fa-solid fa-clock-rotate-left me-2" style="color:var(--primary)"></i>Recently Downloaded</div>
+              <div id="recentList">
+                <div class="recent-item"><i class="fa-solid fa-file-pdf"></i><div><strong>Matric Past Papers 2024</strong><br><small style="color:var(--gray-mid)">2 mins ago</small></div></div>
+                <div class="recent-item"><i class="fa-solid fa-book-open"></i><div><strong>Physics Short Notes</strong><br><small style="color:var(--gray-mid)">15 mins ago</small></div></div>
+                <div class="recent-item"><i class="fa-solid fa-list-check"></i><div><strong>MDCAT Syllabus 2025</strong><br><small style="color:var(--gray-mid)">1 hr ago</small></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="mb-4" data-aos="fade-left" data-aos-delay="100">
+            <div class="info-box">
+              <div class="sidebar-title"><i class="fa-solid fa-fire me-2" style="color:#ef4444"></i>Popular Searches</div>
+              <div>
+                <span class="popular-tag" onclick="setSearch('MDCAT')">MDCAT</span>
+                <span class="popular-tag" onclick="setSearch('Physics')">Physics</span>
+                <span class="popular-tag" onclick="setSearch('Mathematics')">Mathematics</span>
+                <span class="popular-tag" onclick="setSearch('Chemistry')">Chemistry</span>
+                <span class="popular-tag" onclick="setSearch('ECAT')">ECAT</span>
+                <span class="popular-tag" onclick="setSearch('Biology')">Biology</span>
+                <span class="popular-tag" onclick="setSearch('Admission')">Admission Form</span>
+                <span class="popular-tag" onclick="setSearch('IELTS')">IELTS</span>
+                <span class="popular-tag" onclick="setSearch('English')">English Grammar</span>
+                <span class="popular-tag" onclick="setSearch('SAT')">SAT</span>
+              </div>
+            </div>
+          </div>
+          <div data-aos="fade-left" data-aos-delay="200">
+            <div class="info-box text-center">
+              <i class="fa-solid fa-headset"></i>
+              <h5>Need a Specific Resource?</h5>
+              <p class="mb-3">Can't find what you're looking for? Contact us and we'll upload it for you.</p>
+              <a href="mailto:downloads@excelentcouching.com" class="btn-download"><i class="fa-solid fa-envelope me-1"></i>Email Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up"><div class="info-box text-center"><i class="fa-solid fa-shield-halved"></i><h5>100% Free Resources</h5><p>All study materials on this page are completely free for Bright Future students.</p></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="info-box text-center"><i class="fa-solid fa-rotate"></i><h5>Regularly Updated</h5><p>We upload new past papers, notes, and schedules every semester so you stay current.</p></div></div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="info-box text-center"><i class="fa-solid fa-headset"></i><h5>Need Help?</h5><p>Contact us at downloads@excelentcouching.com if you need a specific resource not listed here.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container mb-5" data-aos="zoom-in">
+    <div class="cta-box">
+      <h2>Want More Personalized Study Support?</h2>
+      <p class="mb-4 opacity-75">Join a course and get access to exclusive notes, mock tests, and live sessions.</p>
+      <a href="./course.html" class="btn btn-main">Browse Courses</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="fa-solid fa-graduation-cap me-2"></i>Excellent Coaching</h5>
+          <p class="mt-4" style="color:#cbd5e6;">Your stepping stone to academic brilliance and career success.</p>
+        </div>
+        <div class="col-lg-4">
+          <h5>Navigate</h5>
+          <ul class="list-unstyled mt-4">
+            <li class="mb-2"><a href="./index.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Home</a></li>
+            <li class="mb-2"><a href="./about.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>About</a></li>
+            <li class="mb-2"><a href="./courses.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Courses</a></li>
+            <li class="mb-2"><a href="./contact.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Contact</a></li>
+            <li class="mb-2"><a href="./downloads.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Downloads</a></li>
+            <li class="mb-2"><a href="./faculty.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Faculty</a></li>
+            <li class="mb-2"><a href="./success.html"><i class="fa-solid fa-chevron-right me-2" style="font-size:10px"></i>Success</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>Connect</h5>
+          <ul class="list-unstyled mt-4">
+            <li class="mb-2"><i class="fa-solid fa-location-dot me-2"></i>Karachi, Pakistan</li>
+            <li class="mb-2"><i class="fa-regular fa-envelope me-2"></i>contact@excellentcouching.com</li>
+            <li class="mb-2"><i class="fa-solid fa-phone me-2"></i>+92 300 123 4567</li>
+          </ul>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright"><p>&copy; 2026 Excellent Couching Classes — Shaping Tomorrow's Leaders</p></div>
+    </div>
+  </footer>
+
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <div class="mb-1" id="modalBadges"></div>
+            <h5 class="modal-title" id="modalTitle">Resource Details</h5>
+            <small id="modalSubtitle" class="opacity-75"></small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h6 class="fw-bold mb-3" style="color:var(--primary)"><i class="fa-solid fa-circle-info me-2"></i>Resource Details</h6>
+              <div id="modalDetails"></div>
+            </div>
+            <div class="col-md-6">
+              <h6 class="fw-bold mb-3" style="color:var(--primary)"><i class="fa-solid fa-list-ul me-2"></i>Topics Covered</h6>
+              <div id="modalTopics"></div>
+              <div class="mt-3">
+                <h6 class="fw-bold mb-2" style="color:var(--primary)"><i class="fa-solid fa-star me-2"></i>Student Reviews</h6>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="stars" id="modalStars"></div>
+                  <strong id="modalRating" style="font-size:1rem"></strong>
+                  <small style="color:var(--gray-mid)" id="modalReviews"></small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr style="border-color:var(--border)">
+          <h6 class="fw-bold mb-3" style="color:var(--primary)"><i class="fa-solid fa-download me-2"></i>Download Options</h6>
+          <div class="d-flex flex-wrap gap-2" id="modalDownloadBtns"></div>
+          <hr style="border-color:var(--border)">
+          <h6 class="fw-bold mb-3" style="color:var(--primary)"><i class="fa-solid fa-eye me-2"></i>File Preview</h6>
+          <div class="preview-iframe-wrap">
+            <div class="preview-placeholder">
+              <i class="fa-solid fa-file-lines"></i>
+              <p class="mb-2"><strong>Live Preview</strong></p>
+              <small>Click "Download PDF" or "Download DOCX" — file generates instantly in your browser.</small>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-download ripple" id="modalMainDl"><i class="fa-solid fa-download me-1"></i>Download PDF</button>
+          <button type="button" class="btn-details" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, easing: 'ease-in-out' });
+
+    // ========== DATA ==========
+    const resources = [
+      { id:1, title:'Matric Board Past Papers 2024', desc:'All subjects — Science & Arts — 5 years solved', cat:'pastpapers', subject:'all', classLevel:'matric', type:'pdf', icon:'fa-file-pdf', size:'12.4 MB', updated:'Jan 2025', downloads:3200, rating:4.8, reviews:248, difficulty:'medium', badge:'popular', teacher:'Mr. Asif Raza', chapters:10,
+        topics:['English (Compulsory)','Urdu (Compulsory)','Mathematics','Physics','Chemistry','Biology','Computer Science','Islamiat','Pak Studies','General Science'],
+        desc2:'Comprehensive 5-year solved past papers for all Matric subjects. Includes both Science and Arts streams.',
+        content: [
+          { heading: 'English (Compulsory) — Past Paper', body: 'Section A: Multiple Choice Questions\n1. Choose the correct form of the verb: She ___ to school every day.\n   a) go  b) goes  c) going  d) gone\n\nSection B: Short Questions\nQ1. Explain the theme of the poem "The Hollow Men".\nQ2. What is the significance of the title in the story?\n\nSection C: Long Questions\nQ1. Write a detailed note on the narrative technique used in the prescribed novel.' },
+          { heading: 'Mathematics — Past Paper', body: 'Q1. Solve the quadratic equation: 2x² + 5x - 3 = 0\nQ2. If sinθ = 3/5, find the values of cosθ and tanθ.\nQ3. Find the equation of a line passing through (2,3) with slope 4.\nQ4. Differentiate y = x³ + 3x² - 2x + 1 with respect to x.\nQ5. Evaluate the integral ∫(2x + 3)dx.' },
+          { heading: 'Physics — Past Paper', body: 'Q1. Define Newton\'s Second Law of Motion. State its mathematical form.\nQ2. A car starts from rest and accelerates uniformly at 5 m/s². Find its velocity after 10 seconds.\nQ3. Explain the concept of work-energy theorem with an example.\nQ4. What is meant by simple harmonic motion? Give two examples.\nQ5. State Ohm\'s Law and write its formula.' },
+          { heading: 'Chemistry — Past Paper', body: 'Q1. Define isotopes. Give two examples.\nQ2. Balance the following equation: Fe + O₂ → Fe₂O₃\nQ3. What is the pH of a solution with [H⁺] = 1×10⁻⁴ mol/L?\nQ4. Explain the electronic configuration of Carbon (Z=6).\nQ5. What is the difference between ionic and covalent bonds?' },
+        ]
+      },
+      { id:2, title:'Intermediate Board Past Papers 2024', desc:'Commerce, Science, Arts streams — solved & unsolved', cat:'pastpapers', subject:'all', classLevel:'inter', type:'pdf', icon:'fa-file-pdf', size:'18.2 MB', updated:'Feb 2025', downloads:4100, rating:4.9, reviews:312, difficulty:'medium', badge:'trending', teacher:'Mrs. Sana Malik', chapters:12,
+        topics:['Physics','Chemistry','Biology','Mathematics','English','Urdu','Economics','Accounts','Business Math','Computer'],
+        desc2:'Full collection of Intermediate Board past papers across all streams. Invaluable for board exam prep.',
+        content: [
+          { heading: 'Physics (Inter) — Paper Pattern', body: 'Total Marks: 85 | Time: 3 Hours\n\nPart I — Objective (Marks: 17)\nCircle the correct answer for MCQs 1–17.\n\nPart II — Short Questions (Marks: 48)\nAttempt 8 out of 10 questions.\nQ1. Define torque and angular momentum.\nQ2. State Gauss\'s Law for electrostatics.\nQ3. Explain the Doppler Effect in sound.\nQ4. What is meant by electric flux?\n\nPart III — Long Questions (Marks: 20)\nAttempt 2 out of 3.\nQ1. Derive the equations of motion from a velocity-time graph.\nQ2. Explain the working principle of a transformer.' },
+          { heading: 'Chemistry (Inter) — Organic Section', body: 'Q1. Write the IUPAC name of CH₃-CH₂-CH₂-OH.\nQ2. Explain the mechanism of SN2 reaction with an example.\nQ3. What are alkenes? Give their general formula and one example.\nQ4. Describe the preparation of ethanol by fermentation.\nQ5. Explain the difference between addition and substitution reactions.' },
+          { heading: 'Mathematics (Inter) — Calculus', body: 'Q1. Differentiate y = sin(3x² + 2x) with respect to x.\nQ2. Evaluate: ∫₀² (3x² - 2x + 1) dx\nQ3. Find the area between y = x² and y = x.\nQ4. Solve the differential equation: dy/dx = 2x + 3\nQ5. Find the maxima and minima of f(x) = x³ - 6x² + 9x + 1.' },
+        ]
+      },
+      { id:3, title:'MDCAT Past Papers 2020–2024', desc:'PMC official past papers with detailed answer keys', cat:'pastpapers', subject:'biology', classLevel:'entrytest', type:'pdf', icon:'fa-file-pdf', size:'22 MB', updated:'Mar 2025', downloads:5800, rating:4.9, reviews:521, difficulty:'hard', badge:'hot', teacher:'Dr. Hina Baig', chapters:5,
+        topics:['Biology','Chemistry','Physics','English','Logical Reasoning'],
+        desc2:'PMC official MDCAT past papers from 2020 to 2024 with fully explained answer keys.',
+        content: [
+          { heading: 'MDCAT 2024 — Biology Section (68 MCQs)', body: '1. The basic unit of life is:\n   a) Atom  b) Cell  c) Tissue  d) Organ  ✓ Answer: b\n\n2. DNA replication occurs in:\n   a) G1 phase  b) S phase  c) G2 phase  d) M phase  ✓ Answer: b\n\n3. Which enzyme is responsible for DNA replication?\n   a) Ligase  b) Helicase  c) DNA Polymerase  d) Primase  ✓ Answer: c\n\n4. The process by which plants make their own food is called:\n   a) Respiration  b) Photosynthesis  c) Transpiration  d) Osmosis  ✓ Answer: b\n\n5. Mitosis results in:\n   a) 2 daughter cells  b) 4 daughter cells  c) 1 daughter cell  d) 8 daughter cells  ✓ Answer: a' },
+          { heading: 'MDCAT 2024 — Chemistry Section (54 MCQs)', body: '1. The pH of pure water at 25°C is:\n   a) 6  b) 7  c) 8  d) 9  ✓ Answer: b\n\n2. The number of electrons in Na⁺ is:\n   a) 11  b) 10  c) 12  d) 9  ✓ Answer: b\n\n3. Which gas is produced when zinc reacts with dilute H₂SO₄?\n   a) O₂  b) CO₂  c) H₂  d) SO₂  ✓ Answer: c\n\n4. Avogadro\'s number is:\n   a) 6.022 × 10²³  b) 6.022 × 10²²  c) 3.011 × 10²³  d) 1.2 × 10²³  ✓ Answer: a' },
+          { heading: 'MDCAT 2023 — Physics Section (54 MCQs)', body: '1. The SI unit of force is:\n   a) Joule  b) Watt  c) Newton  d) Pascal  ✓ Answer: c\n\n2. The speed of light in vacuum is:\n   a) 3 × 10⁸ m/s  b) 3 × 10⁶ m/s  c) 3 × 10¹⁰ m/s  d) 3 × 10⁴ m/s  ✓ Answer: a\n\n3. Which law states that energy can neither be created nor destroyed?\n   a) Newton\'s First Law  b) Law of Conservation of Energy  c) Ohm\'s Law  d) Faraday\'s Law  ✓ Answer: b' },
+        ]
+      },
+      { id:4, title:'ECAT Past Papers 2019–2024', desc:'UET entry test papers with full explanations', cat:'pastpapers', subject:'math', classLevel:'entrytest', type:'pdf', icon:'fa-file-pdf', size:'15.8 MB', updated:'Feb 2025', downloads:3900, rating:4.7, reviews:287, difficulty:'hard', badge:'popular', teacher:'Engr. Kamran Ali', chapters:6,
+        topics:['Mathematics','Physics','English','IQ / Intelligence','Chemistry (optional)','Computer (optional)'],
+        desc2:'Complete UET-ECAT past papers from 2019 to 2024 with step-by-step solutions.',
+        content: [
+          { heading: 'ECAT 2024 — Mathematics', body: 'Q1. If f(x) = x² + 3x - 4, find f(2) and f(-1).\nSolution: f(2) = 4 + 6 - 4 = 6; f(-1) = 1 - 3 - 4 = -6\n\nQ2. Solve: 3x - 7 = 2x + 5\nSolution: x = 12\n\nQ3. The distance between points (3,4) and (0,0) is:\nSolution: d = √(9+16) = √25 = 5\n\nQ4. Find dy/dx if y = 3x⁴ - 2x³ + x\nSolution: dy/dx = 12x³ - 6x² + 1' },
+          { heading: 'ECAT 2024 — Physics', body: 'Q1. A body of mass 5 kg is moving with a velocity of 20 m/s. Find its kinetic energy.\nSolution: KE = ½mv² = ½ × 5 × 400 = 1000 J\n\nQ2. What is the period of a simple pendulum of length 1 m? (g = 10 m/s²)\nSolution: T = 2π√(L/g) = 2π√(0.1) = 1.99 s ≈ 2 s\n\nQ3. State Coulomb\'s Law and write its formula.\nF = kq₁q₂/r² where k = 9 × 10⁹ N·m²/C²' },
+        ]
+      },
+      { id:5, title:'Commerce Quick Notes — Class 11 & 12', desc:'Accounts, Economics, Business Studies condensed notes', cat:'notes', subject:'commerce', classLevel:'inter', type:'pdf', icon:'fa-book-open', size:'8.5 MB', updated:'Dec 2024', downloads:1800, rating:4.6, reviews:143, difficulty:'medium', badge:'new', teacher:'Mr. Faisal Noor', chapters:8,
+        topics:['Principles of Accounting','Double Entry System','Financial Statements','Economics Basics','Demand & Supply','Banking','Business Math','Statistics'],
+        desc2:'Condensed, exam-focused notes for Commerce students covering all key topics for board exams.',
+        content: [
+          { heading: 'Chapter 1: Principles of Accounting', body: 'Definition: Accounting is the process of recording, classifying, and summarizing financial transactions.\n\nKey Principles:\n1. Going Concern Principle — Business is assumed to continue indefinitely.\n2. Consistency Principle — Same methods should be used each accounting period.\n3. Accrual Principle — Record revenues and expenses when they occur.\n4. Materiality Principle — All significant items must be disclosed.\n\nDouble Entry System:\nEvery transaction affects at least two accounts.\nDebit = Credit (Always)\nAssets = Liabilities + Equity' },
+          { heading: 'Chapter 2: Financial Statements', body: 'Trading Account:\nOpening Stock + Purchases - Closing Stock = Cost of Goods Sold\nGross Profit = Net Sales - Cost of Goods Sold\n\nProfit & Loss Account:\nGross Profit - Operating Expenses = Net Profit\n\nBalance Sheet:\nFixed Assets + Current Assets = Long-term Liabilities + Current Liabilities + Capital\n\nImportant Formulas:\n- Current Ratio = Current Assets / Current Liabilities\n- Quick Ratio = (Current Assets - Inventory) / Current Liabilities\n- Gross Profit Ratio = (Gross Profit / Net Sales) × 100' },
+          { heading: 'Chapter 3: Economics — Demand & Supply', body: 'Law of Demand: When price increases, quantity demanded decreases (inverse relationship).\nDemand Curve: Downward sloping.\n\nLaw of Supply: When price increases, quantity supplied increases (direct relationship).\nSupply Curve: Upward sloping.\n\nEquilibrium: Where demand and supply curves intersect.\nAt equilibrium: Quantity Demanded = Quantity Supplied\n\nElasticity of Demand:\n- Price Elastic: Ed > 1 (Luxury goods)\n- Price Inelastic: Ed < 1 (Necessities)\n- Unit Elastic: Ed = 1' },
+        ]
+      },
+      { id:6, title:'Physics Short Notes — Matric & Inter', desc:'Chapter-wise formulas and concept summaries', cat:'notes', subject:'physics', classLevel:'matric', type:'pdf', icon:'fa-book-open', size:'6.1 MB', updated:'Nov 2024', downloads:2900, rating:4.8, reviews:203, difficulty:'medium', badge:'popular', teacher:'Sir Arif Khan', chapters:10,
+        topics:['Motion','Force & Newton\'s Laws','Work & Energy','Waves & Sound','Light & Optics','Electricity','Magnetism','Modern Physics','Thermal Physics','Nuclear Physics'],
+        desc2:'Chapter-wise formula sheets and concept summaries for Physics from Matric to Intermediate.',
+        content: [
+          { heading: 'Chapter 1: Motion (Kinematics)', body: 'Key Definitions:\n- Distance: Total path length (scalar)\n- Displacement: Shortest path from start to end (vector)\n- Speed: Distance / Time\n- Velocity: Displacement / Time (vector)\n- Acceleration: Change in velocity / Time\n\nEquations of Motion (SUVAT):\n1. v = u + at\n2. s = ut + ½at²\n3. v² = u² + 2as\n4. s = (u + v)t / 2\n\nWhere: u = initial velocity, v = final velocity, a = acceleration, t = time, s = displacement' },
+          { heading: 'Chapter 2: Forces & Newton\'s Laws', body: 'Newton\'s First Law: A body remains at rest or in uniform motion unless acted upon by an external force.\n\nNewton\'s Second Law: F = ma\n(Force = Mass × Acceleration)\n\nNewton\'s Third Law: Every action has an equal and opposite reaction.\n\nImportant Formulas:\n- Weight W = mg (g = 10 m/s²)\n- Friction f = μN (μ = coefficient of friction, N = normal force)\n- Momentum p = mv\n- Impulse = Ft = Δp' },
+          { heading: 'Chapter 3: Work, Energy & Power', body: 'Work: W = Fs cosθ\n(Work = Force × displacement × cos of angle)\n\nKinetic Energy: KE = ½mv²\n\nPotential Energy: PE = mgh\n\nConservation of Energy: KE + PE = constant (in absence of friction)\n\nPower: P = W/t = Fv\n\nEfficiency: η = (Useful Output / Total Input) × 100%' },
+          { heading: 'Chapter 4: Electricity', body: 'Ohm\'s Law: V = IR\n(Voltage = Current × Resistance)\n\nResistors in Series: R_total = R₁ + R₂ + R₃\nResistors in Parallel: 1/R_total = 1/R₁ + 1/R₂ + 1/R₃\n\nElectric Power: P = VI = I²R = V²/R\n\nKirchhoff\'s Laws:\n1. Current Law (KCL): Sum of currents entering a node = Sum leaving\n2. Voltage Law (KVL): Sum of voltages in a closed loop = 0' },
+        ]
+      },
+      { id:7, title:'Mathematics Formula Booklet', desc:'All key formulas from Algebra to Calculus in one file', cat:'notes', subject:'math', classLevel:'inter', type:'pdf', icon:'fa-book-open', size:'3.2 MB', updated:'Oct 2024', downloads:4200, rating:4.9, reviews:389, difficulty:'medium', badge:'popular', teacher:'Prof. Zahid Hussain', chapters:9,
+        topics:['Algebra','Trigonometry','Geometry','Calculus (Differentiation)','Calculus (Integration)','Matrices & Determinants','Probability','Statistics','Coordinate Geometry'],
+        desc2:'The ultimate quick-reference formula booklet covering every major Math topic from Matric to Intermediate.',
+        content: [
+          { heading: 'Algebra Formulas', body: '(a+b)² = a² + 2ab + b²\n(a-b)² = a² - 2ab + b²\n(a+b)(a-b) = a² - b²\n(a+b)³ = a³ + 3a²b + 3ab² + b³\n(a-b)³ = a³ - 3a²b + 3ab² - b³\na³ + b³ = (a+b)(a² - ab + b²)\na³ - b³ = (a-b)(a² + ab + b²)\n\nQuadratic Formula: x = [-b ± √(b²-4ac)] / 2a\nDiscriminant D = b² - 4ac\n- D > 0: Two real roots\n- D = 0: One real root (equal)\n- D < 0: No real roots (complex)' },
+          { heading: 'Trigonometry Formulas', body: 'Basic Identities:\nsin²θ + cos²θ = 1\n1 + tan²θ = sec²θ\n1 + cot²θ = cosec²θ\n\nDouble Angle Formulas:\nsin2θ = 2sinθcosθ\ncos2θ = cos²θ - sin²θ = 1 - 2sin²θ = 2cos²θ - 1\ntan2θ = 2tanθ / (1 - tan²θ)\n\nSum Formulas:\nsin(A+B) = sinAcosB + cosAsinB\ncos(A+B) = cosAcosB - sinAsinB\ntan(A+B) = (tanA + tanB) / (1 - tanAtanB)' },
+          { heading: 'Calculus — Differentiation', body: 'Basic Rules:\nd/dx(xⁿ) = nxⁿ⁻¹\nd/dx(eˣ) = eˣ\nd/dx(ln x) = 1/x\nd/dx(sin x) = cos x\nd/dx(cos x) = -sin x\nd/dx(tan x) = sec²x\n\nProduct Rule: d/dx(uv) = u(dv/dx) + v(du/dx)\nQuotient Rule: d/dx(u/v) = [v(du/dx) - u(dv/dx)] / v²\nChain Rule: d/dx[f(g(x))] = f\'(g(x)) · g\'(x)' },
+          { heading: 'Calculus — Integration', body: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ -1)\n∫eˣ dx = eˣ + C\n∫(1/x) dx = ln|x| + C\n∫sin x dx = -cos x + C\n∫cos x dx = sin x + C\n∫sec²x dx = tan x + C\n\nDefinite Integral: ∫ₐᵇ f(x)dx = F(b) - F(a)\n\nArea under curve = ∫ₐᵇ f(x)dx' },
+        ]
+      },
+      { id:8, title:'Chemistry Notes — Class 9 to 12', desc:'Reactions, equations, periodic table & organic chemistry', cat:'notes', subject:'chemistry', classLevel:'inter', type:'pdf', icon:'fa-book-open', size:'9.2 MB', updated:'Jan 2025', downloads:2300, rating:4.7, reviews:178, difficulty:'hard', badge:'new', teacher:'Dr. Rabia Siddiqui', chapters:11,
+        topics:['Atomic Structure','Chemical Bonding','States of Matter','Stoichiometry','Acids & Bases','Electrochemistry','Organic Chemistry','Hydrocarbons','Polymers','Thermochemistry','Environmental Chemistry'],
+        desc2:'Detailed chapter-wise Chemistry notes from Class 9 to 12 with diagrams and reactions.',
+        content: [
+          { heading: 'Chapter 1: Atomic Structure', body: 'Dalton\'s Atomic Theory (1803):\n1. All matter is made of atoms.\n2. Atoms of the same element are identical.\n3. Atoms combine in simple ratios.\n\nSubatomic Particles:\n- Proton: charge +1, mass 1 amu (in nucleus)\n- Neutron: charge 0, mass 1 amu (in nucleus)\n- Electron: charge -1, mass negligible (in shells)\n\nAtomic Number (Z) = Number of protons\nMass Number (A) = Protons + Neutrons\nIsotopes: Same Z, different A (e.g., ¹H, ²H, ³H)\n\nElectronic Configuration:\nShell 1 (K): max 2 electrons\nShell 2 (L): max 8 electrons\nShell 3 (M): max 18 electrons\nFormula: 2n² electrons per shell' },
+          { heading: 'Chapter 2: Chemical Bonding', body: 'Ionic Bond: Transfer of electrons between metal and non-metal.\nExample: NaCl — Na gives 1e⁻ to Cl\n\nCovalent Bond: Sharing of electrons between non-metals.\n- Single bond: 1 shared pair (e.g., H₂)\n- Double bond: 2 shared pairs (e.g., O₂)\n- Triple bond: 3 shared pairs (e.g., N₂)\n\nPolar Covalent Bond: Unequal sharing (e.g., HCl, H₂O)\nNon-polar Covalent Bond: Equal sharing (e.g., H₂, Cl₂)\n\nHydrogen Bond: Between H and highly electronegative atoms (F, O, N)\nExplains high boiling point of water.' },
+          { heading: 'Chapter 3: Acids, Bases & Salts', body: 'Arrhenius Definition:\n- Acid: Produces H⁺ in water\n- Base: Produces OH⁻ in water\n\nBrønsted-Lowry Definition:\n- Acid: Proton donor\n- Base: Proton acceptor\n\npH Scale: 0–14\n- pH < 7: Acidic\n- pH = 7: Neutral\n- pH > 7: Basic/Alkaline\n\npH = -log[H⁺]\n\nNeutralization: Acid + Base → Salt + Water\nHCl + NaOH → NaCl + H₂O\n\nCommon Acids: HCl (hydrochloric), H₂SO₄ (sulphuric), HNO₃ (nitric)\nCommon Bases: NaOH (sodium hydroxide), KOH (potassium hydroxide), Ca(OH)₂' },
+        ]
+      },
+      { id:9, title:'Biology Notes — Matric & Inter', desc:'All chapters with diagrams and MCQ preparation', cat:'notes', subject:'biology', classLevel:'inter', type:'pdf', icon:'fa-book-open', size:'11.4 MB', updated:'Feb 2025', downloads:2600, rating:4.8, reviews:211, difficulty:'medium', badge:'trending', teacher:'Miss Lubna Farooq', chapters:12,
+        topics:['Cell Biology','Genetics','Evolution','Diversity of Life','Plant Biology','Animal Biology','Ecology','Enzymes','Human Physiology','Reproduction','Biotechnology','Immunity'],
+        desc2:'Comprehensive Biology notes with labeled diagrams, key definitions, and MCQ-style review questions.',
+        content: [
+          { heading: 'Chapter 1: Cell Biology', body: 'Cell Theory:\n1. All living things are made of cells.\n2. Cell is the basic unit of life.\n3. New cells arise from pre-existing cells.\n\nProkaryotic Cell:\n- No membrane-bound nucleus\n- Example: Bacteria\n- No membrane-bound organelles\n\nEukaryotic Cell:\n- Has membrane-bound nucleus\n- Examples: Plant cell, Animal cell\n- Has various organelles\n\nOrganelles & Functions:\n- Mitochondria: Powerhouse — produces ATP by cellular respiration\n- Chloroplast: Found in plants — site of photosynthesis\n- Ribosome: Site of protein synthesis\n- Endoplasmic Reticulum (ER): Transport and synthesis\n- Golgi Apparatus: Packaging and secretion\n- Nucleus: Controls cell activities, contains DNA' },
+          { heading: 'Chapter 2: Genetics & Heredity', body: 'Mendel\'s Laws:\n1. Law of Segregation: Each individual carries two alleles for each trait; they separate during gamete formation.\n2. Law of Independent Assortment: Alleles of different genes segregate independently.\n\nKey Terms:\n- Gene: Unit of inheritance\n- Allele: Variant form of a gene\n- Dominant: Allele that masks the other (uppercase: A)\n- Recessive: Allele that is masked (lowercase: a)\n- Genotype: Genetic makeup (e.g., AA, Aa, aa)\n- Phenotype: Physical expression of genes\n- Homozygous: Same alleles (AA or aa)\n- Heterozygous: Different alleles (Aa)\n\nBlood Groups (ABO System):\nType A: genotype AA or AO\nType B: genotype BB or BO\nType AB: genotype AB (universal recipient)\nType O: genotype OO (universal donor)' },
+          { heading: 'Chapter 3: Human Digestive System', body: 'Digestion Process:\n1. Ingestion: Taking food into mouth\n2. Digestion: Breaking food into smaller molecules\n3. Absorption: Nutrients enter bloodstream\n4. Assimilation: Nutrients used by cells\n5. Egestion: Removal of undigested waste\n\nDigestive Organs:\n- Mouth: Mechanical digestion (teeth) + Amylase breaks starch\n- Oesophagus: Food pipe, peristalsis moves food\n- Stomach: Pepsin digests proteins, HCl kills bacteria\n- Small Intestine: Main site of digestion and absorption\n  - Villi increase surface area for absorption\n- Large Intestine: Water absorption, formation of faeces\n- Liver: Produces bile (emulsifies fats)\n- Pancreas: Produces pancreatic juice (amylase, lipase, protease)' },
+        ]
+      },
+      { id:10, title:'Computer Science Notes — Class 9 to 12', desc:'Programming, databases, networks & OS concepts', cat:'notes', subject:'computer', classLevel:'inter', type:'docx', icon:'fa-laptop-code', size:'7.8 MB', updated:'Mar 2025', downloads:1500, rating:4.6, reviews:112, difficulty:'medium', badge:'new', teacher:'Mr. Hamza Tariq', chapters:8,
+        topics:['Introduction to Computing','Number Systems','Programming Fundamentals (C++)','Databases','Spreadsheets','Networking Basics','Operating Systems','HTML Basics'],
+        desc2:'Updated Computer Science notes aligned with the Punjab Board curriculum for Class 9 to 12.',
+        content: [
+          { heading: 'Chapter 1: Introduction to Computing', body: 'What is a Computer?\nA computer is an electronic device that processes data according to instructions to produce meaningful information.\n\nComponents of Computer:\n1. Input Devices: Keyboard, Mouse, Scanner, Microphone\n2. Output Devices: Monitor, Printer, Speaker\n3. CPU (Central Processing Unit):\n   - ALU (Arithmetic Logic Unit): performs calculations\n   - CU (Control Unit): manages operations\n4. Memory:\n   - RAM (Random Access Memory): temporary, volatile\n   - ROM (Read Only Memory): permanent, non-volatile\n5. Storage: HDD, SSD, USB, CD/DVD\n\nGenerations of Computers:\n1st (1940s–50s): Vacuum tubes — ENIAC\n2nd (1950s–60s): Transistors\n3rd (1960s–70s): Integrated Circuits\n4th (1970s–present): Microprocessors\n5th (present): AI & Parallel Processing' },
+          { heading: 'Chapter 2: Number Systems', body: 'Binary (Base-2): Uses digits 0 and 1\nDecimal (Base-10): Uses digits 0–9\nOctal (Base-8): Uses digits 0–7\nHexadecimal (Base-16): Uses digits 0–9 and A–F\n\nConversions:\nDecimal to Binary: Divide by 2, note remainders\nExample: 13 → 1101\n  13÷2=6 R1, 6÷2=3 R0, 3÷2=1 R1, 1÷2=0 R1 → Read remainders bottom to top: 1101\n\nBinary to Decimal: Multiply each bit by 2ⁿ\nExample: 1011 = 1×8 + 0×4 + 1×2 + 1×1 = 11\n\nBits & Bytes:\n1 Nibble = 4 bits\n1 Byte = 8 bits\n1 KB = 1024 Bytes\n1 MB = 1024 KB\n1 GB = 1024 MB' },
+          { heading: 'Chapter 3: C++ Programming Basics', body: 'Structure of a C++ Program:\n#include<iostream>\nusing namespace std;\nint main() {\n    cout << "Hello World!";\n    return 0;\n}\n\nData Types:\n- int: whole numbers (e.g., 5, -3)\n- float: decimal numbers (e.g., 3.14)\n- double: larger decimal numbers\n- char: single character (e.g., \'A\')\n- bool: true or false\n- string: text (e.g., "Hello")\n\nControl Structures:\nif(condition) { ... } else { ... }\nfor(int i=0; i<10; i++) { ... }\nwhile(condition) { ... }\n\nFunctions:\nreturnType functionName(parameters) {\n    // body\n    return value;\n}' },
+        ]
+      },
+      { id:11, title:'Statistics Notes — Class 11 & 12', desc:'Descriptive stats, probability and inference notes', cat:'notes', subject:'math', classLevel:'inter', type:'pdf', icon:'fa-chart-bar', size:'5.5 MB', updated:'Dec 2024', downloads:980, rating:4.5, reviews:87, difficulty:'medium', badge:'', teacher:'Prof. Zahid Hussain', chapters:7,
+        topics:['Data Presentation','Measures of Central Tendency','Measures of Dispersion','Probability','Binomial Distribution','Normal Distribution','Regression & Correlation'],
+        desc2:'Clear and exam-focused Statistics notes for ICS and I.Com students.',
+        content: [
+          { heading: 'Measures of Central Tendency', body: 'Mean (Arithmetic Mean):\nX̄ = (Σx) / n  (for ungrouped data)\nX̄ = (Σfx) / Σf  (for grouped data)\n\nMedian:\n- Odd n: middle value\n- Even n: average of two middle values\n- For grouped data: M = L + [(n/2 - cf)/f] × h\n\nMode:\nMost frequently occurring value\nFor grouped data: Mode = L + [f₁ - f₀ / 2f₁ - f₀ - f₂] × h\n\nRelationship: Mean - Mode = 3(Mean - Median)' },
+          { heading: 'Probability', body: 'Basic Probability:\nP(A) = Favourable outcomes / Total outcomes\n0 ≤ P(A) ≤ 1\nP(A) + P(A\') = 1\n\nAddition Rule:\nP(A∪B) = P(A) + P(B) - P(A∩B)\nFor mutually exclusive: P(A∪B) = P(A) + P(B)\n\nMultiplication Rule:\nP(A∩B) = P(A) × P(B|A)\nFor independent events: P(A∩B) = P(A) × P(B)\n\nConditional Probability:\nP(A|B) = P(A∩B) / P(B)' },
+        ]
+      },
+      { id:12, title:'Islamiat Notes — Matric & Inter', desc:'Tafseer, Hadith, Islamic history concise notes', cat:'notes', subject:'islamiat', classLevel:'matric', type:'pdf', icon:'fa-book-quran', size:'4.8 MB', updated:'Nov 2024', downloads:1200, rating:4.7, reviews:134, difficulty:'easy', badge:'', teacher:'Maulana Imtiaz', chapters:6,
+        topics:['Quran & Tafseer','Hadith Studies','Seerat-un-Nabi (SAW)','Islamic Law (Fiqh)','Islamic History','Character Building'],
+        desc2:'Condensed Islamiat notes for both Matric and Intermediate with important questions highlighted.',
+        content: [
+          { heading: 'Seerat-un-Nabi (SAW) — Important Events', body: 'Birth of Prophet Muhammad (SAW):\n- Born: 12 Rabi-ul-Awwal, 571 CE (Year of the Elephant)\n- Place: Makkah al-Mukarramah\n- Father: Hazrat Abdullah (RA) — died before birth\n- Mother: Hazrat Amina (RA)\n- Grandfather: Hazrat Abdul Muttalib\n\nFirst Revelation:\n- Year: 610 CE, age 40\n- Place: Cave Hira, near Makkah\n- Angel: Hazrat Jibreel (AS)\n- First verses: Surah Al-Alaq (96:1-5) — "Read in the name of your Lord"\n\nHijra (Migration to Madinah):\n- Year: 622 CE — marks start of Islamic Calendar\n- Reason: Persecution by Quraysh, invitation from Ansar\n- Companion: Hazrat Abu Bakr Siddiq (RA)\n\nFath-e-Makkah (Conquest of Makkah):\n- Year: 630 CE, 8th Hijri\n- 10,000 Muslims marched\n- General amnesty granted' },
+          { heading: 'Pillars of Islam (Arkan-e-Islam)', body: '1. Shahadah (Declaration of Faith)\n"La ilaha illallah Muhammadur Rasulullah"\n"There is no god but Allah, Muhammad (SAW) is His Messenger"\n\n2. Salah (Prayer)\n- 5 times daily: Fajr, Zuhr, Asr, Maghrib, Isha\n- Obligatory on every adult Muslim\n- Direction: Qibla (Kaaba, Makkah)\n\n3. Zakah (Charity)\n- 2.5% of savings/wealth per year\n- For: poor, needy, in debt, travellers\n- Condition: Nisab (minimum threshold of wealth)\n\n4. Sawm (Fasting)\n- Month of Ramadan (9th Islamic month)\n- Fast from Fajr to Maghrib\n- Exemptions: ill, pregnant, travelling\n\n5. Hajj (Pilgrimage)\n- Once in lifetime if able\n- Makkah, 5th–10th Dhul-Hijjah\n- Rituals: Tawaf, Sa\'i, Wuquf at Arafat, Rami' },
+        ]
+      },
+      { id:13, title:'Pak Studies Notes — Matric & Inter', desc:'Pakistan history, geography and civics notes', cat:'notes', subject:'all', classLevel:'matric', type:'pdf', icon:'fa-flag', size:'4.1 MB', updated:'Oct 2024', downloads:1100, rating:4.5, reviews:96, difficulty:'easy', badge:'', teacher:'Mr. Iqbal Shah', chapters:5,
+        topics:['Creation of Pakistan','Constitutional History','Geography of Pakistan','Economic Development','Foreign Policy'],
+        desc2:'Easy-to-understand Pak Studies notes covering all board syllabus topics.',
+        content: [
+          { heading: 'Creation of Pakistan — Timeline', body: '1857 — War of Independence: Failed uprising against British; suppression of Muslims began.\n\n1885 — Congress Founded: Mainly Hindu-dominated; Muslim interests underrepresented.\n\n1906 — Muslim League Founded:\n- Dhaka, October 30, 1906\n- Nawab Waqar-ul-Mulk, Nawab Mohsin-ul-Mulk\n- Goal: Protect Muslim political rights\n\n1930 — Allahabad Address:\n- Sir Allama Iqbal proposed a separate Muslim state in northwest India\n- First vision of Pakistan\n\n1940 — Pakistan Resolution (Lahore Resolution):\n- March 23, 1940 — Lahore, Minto Park\n- Presided by Quaid-e-Azam Muhammad Ali Jinnah\n- Demanded independent Muslim states in northwest and northeast India\n- March 23 celebrated as Pakistan Day\n\n1947 — Independence:\n- August 14, 1947 — Pakistan created\n- Muhammad Ali Jinnah became first Governor-General\n- Liaquat Ali Khan became first Prime Minister' },
+          { heading: 'Geography of Pakistan', body: 'Location: South Asia, 23°N to 37°N latitude, 61°E to 77°E longitude\nNeighbouring Countries: India (East), Afghanistan (North-West), Iran (West), China (North)\nCoastline: 1,046 km along Arabian Sea\n\nRivers (Indus System):\n- Indus (Darya-e-Sindh): Main river, source in Tibet\n- Jhelum, Chenab, Ravi, Beas, Sutlej — tributaries\n\nMountain Ranges:\n- Karakoram: K-2 (8,611m) — world\'s 2nd highest peak\n- Himalayas: Northern border\n- Hindu Kush: North-west\n- Kirthar Range: Sindh\n- Sulaiman Range: Balochistan\n\nClimatic Zones:\n- Tropical: Coastal areas (Karachi)\n- Sub-tropical: Punjab, Sindh\n- Alpine/Cold: Northern mountains' },
+        ]
+      },
+      { id:14, title:'English Grammar Notes — Complete', desc:'Grammar rules, essays, letters and comprehension', cat:'notes', subject:'english', classLevel:'matric', type:'docx', icon:'fa-pen-nib', size:'6.3 MB', updated:'Jan 2025', downloads:2100, rating:4.7, reviews:195, difficulty:'easy', badge:'trending', teacher:'Miss Aisha Rehman', chapters:10,
+        topics:['Parts of Speech','Tenses','Active & Passive Voice','Direct/Indirect Speech','Conditional Sentences','Essay Writing','Letter/Application Writing','Comprehension Skills','Vocabulary Building','Sentence Correction'],
+        desc2:'Complete English grammar notes plus writing skills guide for Matric and Intermediate exams.',
+        content: [
+          { heading: 'Parts of Speech', body: '1. Noun: Name of a person, place, thing, or idea\n   Types: Proper (Karachi), Common (city), Abstract (love), Collective (flock)\n\n2. Pronoun: Replaces a noun\n   Types: Personal (I, he, she), Possessive (my, his), Reflexive (myself)\n\n3. Verb: Action or state of being\n   Types: Action (run, write), Linking (is, am, are), Auxiliary (have, do, will)\n\n4. Adjective: Describes a noun\n   Example: beautiful, tall, red\n\n5. Adverb: Describes a verb, adjective, or another adverb\n   Example: quickly, very, well\n\n6. Preposition: Shows relationship between noun/pronoun and other words\n   Example: in, on, at, by, with, under\n\n7. Conjunction: Joins words, phrases, or clauses\n   Coordinating: and, but, or, nor, for, yet, so\n   Subordinating: because, although, when, if, unless\n\n8. Interjection: Expresses emotion\n   Example: Oh! Wow! Alas!' },
+          { heading: 'Tenses — Quick Reference', body: 'SIMPLE TENSES:\nSimple Present: He plays. / She writes.\nSimple Past: He played. / She wrote.\nSimple Future: He will play. / She will write.\n\nCONTINUOUS TENSES:\nPresent Continuous: He is playing.\nPast Continuous: He was playing.\nFuture Continuous: He will be playing.\n\nPERFECT TENSES:\nPresent Perfect: He has played.\nPast Perfect: He had played.\nFuture Perfect: He will have played.\n\nPERFECT CONTINUOUS:\nPresent Perfect Continuous: He has been playing for 2 hours.\nPast Perfect Continuous: He had been playing since morning.\nFuture Perfect Continuous: He will have been playing for 3 hours.' },
+          { heading: 'Active & Passive Voice', body: 'Active Voice: Subject performs the action.\nPassive Voice: Subject receives the action.\n\nFormula: Object + Helping Verb (to be) + Past Participle (+ by + Subject)\n\nExamples:\nPresent Simple:\n  Active: She writes a letter.\n  Passive: A letter is written by her.\n\nPast Simple:\n  Active: He painted the wall.\n  Passive: The wall was painted by him.\n\nPresent Perfect:\n  Active: They have completed the project.\n  Passive: The project has been completed by them.\n\nFuture Simple:\n  Active: She will cook the food.\n  Passive: The food will be cooked by her.' },
+        ]
+      },
+      { id:15, title:'Annual Syllabus 2025-26 — All Courses', desc:'Full curriculum breakdown for all programs offered', cat:'syllabus', subject:'all', classLevel:'all', type:'pdf', icon:'fa-list-check', size:'2.8 MB', updated:'Apr 2025', downloads:870, rating:4.6, reviews:72, difficulty:'easy', badge:'new', teacher:'Admin', chapters:1,
+        topics:['Matric (Science)','Matric (Arts)','Intermediate (Pre-Medical)','Intermediate (Pre-Engineering)','Intermediate (Commerce)','MDCAT Prep','ECAT Prep','IELTS Prep'],
+        desc2:'Official annual syllabus for the 2025-26 academic year covering all programs at the coaching center.',
+        content: [
+          { heading: 'Excelent Couching — Annual Syllabus 2025-26', body: 'MATRIC (SCIENCE) — Full Year Plan\nTerm 1 (Sep–Dec 2025):\n  Physics: Ch 1–5 (Motion, Forces, Work, Waves, Sound)\n  Chemistry: Ch 1–4 (Atomic Structure, Bonding, States of Matter, Stoichiometry)\n  Biology: Ch 1–4 (Cell, Enzymes, Bioenergetics, Transport)\n  Math: Ch 1–4 (Algebra, Sets, Logarithms, Geometry)\n  English: Grammar, Essays, Comprehension\n\nTerm 2 (Jan–May 2026):\n  Physics: Ch 6–10 (Optics, Electricity, Magnetism, Electronics, Nuclear)\n  Chemistry: Ch 5–9 (Acids/Bases, Electrochemistry, Organic, Polymers, Environment)\n  Biology: Ch 5–8 (Inheritance, Diversity, Ecology, Man & Environment)\n  Math: Ch 5–9 (Matrices, Trigonometry, Calculus, Statistics, Graphs)\n  English: Stories, Poetry, Letter Writing\n\nMonthly Tests: Every last Saturday of the month\nMock Board Exam: March 2026\nFinal Board: May 2026' },
+          { heading: 'MDCAT Preparation Program — Syllabus', body: 'Duration: 12 months intensive program\n\nBiology (68 marks):\nQ1-4: Cell Biology, Diversity, Plant Bio, Animal Bio\nQ5-8: Genetics, Evolution, Biotechnology, Ecology\nQ9-12: Human Physiology (digestive, respiratory, nervous, reproductive)\n\nChemistry (54 marks):\nQ1-3: Atomic Structure, Bonding, States of Matter\nQ4-6: Stoichiometry, Thermochemistry, Electrochemistry\nQ7-9: Organic Chemistry, Hydrocarbons, Polymers\n\nPhysics (54 marks):\nQ1-3: Mechanics, Waves, Thermodynamics\nQ4-6: Electromagnetism, Nuclear Physics, Electronics\n\nEnglish (18 marks): Vocabulary, Comprehension, Grammar\n\nPMC Test Format: 200 MCQs in 3.5 hours\nCutting Merit 2024: 155+/200' },
+        ]
+      },
+      { id:16, title:'MDCAT Syllabus 2025 — PMC Official', desc:'Official PMC syllabus with chapter weightage', cat:'syllabus', subject:'biology', classLevel:'entrytest', type:'pdf', icon:'fa-list-check', size:'1.9 MB', updated:'Mar 2025', downloads:3400, rating:4.9, reviews:278, difficulty:'hard', badge:'popular', teacher:'Dr. Hina Baig', chapters:4,
+        topics:['Biology (weightage: 68%)','Chemistry (weightage: 54%)','Physics (weightage: 54%)','English (weightage: 18%)'],
+        desc2:'PMC official MDCAT syllabus 2025 with exact chapter weightages to help you prioritize your preparation.',
+        content: [
+          { heading: 'PMC MDCAT 2025 — Official Syllabus & Weightage', body: 'Total Questions: 200 MCQs\nTotal Time: 3.5 hours (210 minutes)\nPassing Marks: No fixed passing marks; merit-based\n\nBIOLOGY — 68 Questions (34%)\nUnit 1: Introduction to Biology (4 Qs)\nUnit 2: Biological Molecules (5 Qs)\nUnit 3: Enzymes (3 Qs)\nUnit 4: The Cell (5 Qs)\nUnit 5: Bioenergetics (4 Qs)\nUnit 6: Nutrition (4 Qs)\nUnit 7: Transport (4 Qs)\nUnit 8: Reproduction (4 Qs)\nUnit 9: Support & Movement (3 Qs)\nUnit 10: Coordination (4 Qs)\nUnit 11: Immunity (3 Qs)\nUnit 12: Genetics (5 Qs)\nUnit 13: Biotechnology (3 Qs)\nUnit 14: Evolution (4 Qs)\nUnit 15: Ecosystem (4 Qs)\nUnit 16: Diversity (5 Qs)\n\nCHEMISTRY — 54 Questions (27%)\nOrganic Chemistry: 20 Qs\nInorganic Chemistry: 20 Qs\nPhysical Chemistry: 14 Qs\n\nPHYSICS — 54 Questions (27%)\nMechanics: 15 Qs\nWaves & Thermodynamics: 12 Qs\nElectromagnetism: 15 Qs\nModern Physics: 12 Qs\n\nENGLISH — 18 Questions (9%)\nVocabulary: 9 Qs\nGrammar & Comprehension: 9 Qs' },
+        ]
+      },
+      { id:17, title:'Class Timetable — Summer 2026', desc:'Complete weekly class schedule for all batches', cat:'schedule', subject:'all', classLevel:'all', type:'pdf', icon:'fa-calendar-days', size:'0.9 MB', updated:'May 2026', downloads:620, rating:4.5, reviews:54, difficulty:'easy', badge:'new', teacher:'Admin', chapters:1,
+        topics:['Morning Batch (7AM–11AM)','Evening Batch (3PM–7PM)','Weekend Batch (Sat–Sun)','Online Batch'],
+        desc2:'Updated weekly class timetable for all batches in the Summer 2026 session.',
+        content: [
+          { heading: 'Excelent Couching — Summer 2026 Timetable', body: 'MORNING BATCH (7:00 AM – 11:00 AM)\n\nMonday:\n  07:00–08:30  Physics (Sir Arif Khan)\n  08:30–09:00  Short Break\n  09:00–10:30  Chemistry (Dr. Rabia Siddiqui)\n  10:30–11:00  Mathematics Practice\n\nTuesday:\n  07:00–08:30  Biology (Miss Lubna Farooq)\n  08:30–09:00  Short Break\n  09:00–10:30  Mathematics (Prof. Zahid Hussain)\n  10:30–11:00  English Practice\n\nWednesday:\n  07:00–08:30  Chemistry (Dr. Rabia Siddiqui)\n  08:30–09:00  Short Break\n  09:00–10:30  Physics (Sir Arif Khan)\n  10:30–11:00  MCQ Practice Session\n\nThursday:\n  07:00–08:30  Mathematics (Prof. Zahid Hussain)\n  08:30–09:00  Short Break\n  09:00–10:30  Biology (Miss Lubna Farooq)\n  10:30–11:00  Chapter Test\n\nFriday:\n  07:00–08:30  English (Miss Aisha Rehman)\n  08:30–09:00  Short Break\n  09:00–10:30  Revision Class (All Subjects)\n  10:30–11:00  Weekly Test Discussion' },
+        ]
+      },
+      { id:18, title:'Test Schedule — Monthly Assessments', desc:'All upcoming test dates for 2025-26 session', cat:'schedule', subject:'all', classLevel:'all', type:'pdf', icon:'fa-calendar-days', size:'0.6 MB', updated:'Apr 2025', downloads:520, rating:4.4, reviews:43, difficulty:'easy', badge:'', teacher:'Admin', chapters:1,
+        topics:['Monthly Tests','Chapter Tests','Mock Exams','Annual Mock Board Exam'],
+        desc2:'Complete test and assessment schedule for the 2025-26 academic session.',
+        content: [
+          { heading: 'Excelent Couching — Test Schedule 2025-26', body: 'SEPTEMBER 2025:\n  Sep 6 (Sat): Chapter Test — Physics Ch.1 & Chemistry Ch.1\n  Sep 13 (Sat): Chapter Test — Biology Ch.1 & Math Ch.1\n  Sep 27 (Sat): Monthly Test — All subjects (September coverage)\n\nOCTOBER 2025:\n  Oct 4 (Sat): Chapter Test — Physics Ch.2 & Chemistry Ch.2\n  Oct 11 (Sat): Chapter Test — Biology Ch.2 & Math Ch.2\n  Oct 25 (Sat): Monthly Test — All subjects (October coverage)\n\nNOVEMBER 2025:\n  Nov 1 (Sat): Mid-Term Mock Exam (Full syllabus up to Oct)\n  Nov 15 (Sat): Chapter Test — Physics Ch.4 & Chemistry Ch.4\n  Nov 29 (Sat): Monthly Test — November coverage\n\nDECEMBER 2025:\n  Dec 6 (Sat): Comprehensive Test — Term 1 complete\n  Dec 20 (Sat): Term 1 Final Exam (All subjects)\n\nFEBRUARY 2026:\n  Feb 14 (Sat): Mock Board Paper 1 (Full paper format)\n\nMARCH 2026:\n  Mar 21–28: Mock Board Exams (All subjects, board format)\n\nMAY 2026:\n  May 4 (Mon): Board Exams Begin\n\nNote: Monthly tests = 30 marks. Mock Board = 100 marks. Students must score 50% to qualify for next level.' },
+        ]
+      },
+      { id:19, title:'Admission Form 2025-26', desc:'Fillable admission form for new student enrollment', cat:'forms', subject:'all', classLevel:'all', type:'pdf', icon:'fa-file-lines', size:'0.5 MB', updated:'Apr 2025', downloads:1900, rating:4.7, reviews:162, difficulty:'easy', badge:'', teacher:'Admin', chapters:1,
+        topics:['Personal Information','Academic Record','Program Selection','Parent/Guardian Info','Declaration'],
+        desc2:'Official fillable admission form for new students enrolling in the 2025-26 session.',
+        content: [
+          { heading: 'EXCELENT COUCHING CLASSES\nAdmission Form 2025-26', body: 'SECTION A: PERSONAL INFORMATION\nFull Name: _______________________________\nFather\'s Name: ___________________________\nDate of Birth: ______/______/____________\nGender: Male [ ] Female [ ]\nNIC / B-Form No: _________________________\nContact Number: _________________________\nWhatsApp Number: ________________________\nEmail Address: __________________________\nCurrent Address: ________________________\n________________________________________\n\nSECTION B: ACADEMIC RECORD\nLast Class Attended: ______________________\nSchool/College Name: _____________________\nResult: Passed [ ] Appeared [ ]\nPercentage / CGPA: _______________________\nBoard: Karachi [ ] Federal [ ] Other [ ]\n\nSECTION C: PROGRAM SELECTION\n[ ] Matric (Science)\n[ ] Matric (Arts/Commerce)\n[ ] Intermediate (Pre-Medical)\n[ ] Intermediate (Pre-Engineering)\n[ ] Intermediate (Commerce/I.Com)\n[ ] MDCAT Preparation\n[ ] ECAT Preparation\n[ ] IELTS/SAT Preparation\n\nBatch Preference:\n[ ] Morning (7AM-11AM)\n[ ] Evening (3PM-7PM)\n[ ] Weekend (Sat-Sun)\n[ ] Online\n\nSECTION D: PARENT/GUARDIAN INFORMATION\nName: ___________________________________\nRelation: ________________________________\nContact: ________________________________\nOccupation: _____________________________\n\nSECTION E: DECLARATION\nI confirm that all information provided is accurate and complete.\nI agree to abide by the rules and regulations of Excelent Couching Classes.\n\nStudent Signature: _____________ Date: __________\nParent Signature: ______________ Date: __________\n\nFOR OFFICE USE ONLY\nRegistration No: __________\nFee Received: ____________\nAdmission Date: __________\nCounsellor: ______________' },
+        ]
+      },
+      { id:20, title:'Fee Concession Application Form', desc:'Apply for merit-based or need-based fee concession', cat:'forms', subject:'all', classLevel:'all', type:'pdf', icon:'fa-file-lines', size:'0.4 MB', updated:'Jan 2025', downloads:780, rating:4.6, reviews:68, difficulty:'easy', badge:'', teacher:'Admin', chapters:1,
+        topics:['Applicant Information','Academic Performance','Financial Background','Concession Type','Documents Required'],
+        desc2:'Application form for students seeking merit-based or need-based fee concession.',
+        content: [
+          { heading: 'EXCELENT COUCHING CLASSES\nFee Concession Application Form', body: 'SECTION A: APPLICANT INFORMATION\nStudent Name: ___________________________\nRegistration No (if enrolled): ____________\nClass / Program: ________________________\nContact No: _____________________________\n\nSECTION B: TYPE OF CONCESSION REQUESTED\n[ ] Merit-Based Concession (>80% marks in last exam)\n[ ] Need-Based Concession (Financial hardship)\n[ ] Sibling Discount (Brother/Sister enrolled)\n[ ] Other (specify): ______________________\n\nSECTION C: ACADEMIC PERFORMANCE\nLast Examination: _______________________\nMarks Obtained: _______ / Total: _________\nPercentage: ______ %\nPosition in Class: _______________________\n\nSECTION D: FINANCIAL BACKGROUND\nMonthly Family Income (approx): __________\nNumber of Family Members: _______________\nNumber of Dependents: ___________________\nAre any siblings also studying? Yes [ ] No [ ]\n\nSECTION E: REQUIRED DOCUMENTS (attach copies)\n[ ] Last result card / mark sheet\n[ ] Applicant\'s CNIC/B-Form\n[ ] Parent/Guardian CNIC\n[ ] Income proof (salary slip / affidavit)\n[ ] Utility bill (for address proof)\n\nSECTION F: DECLARATION\nI certify that the information provided is true and correct.\nI understand that providing false information will result in cancellation.\n\nStudent Signature: _____________ Date: __________\nParent Signature: ______________ Date: __________\n\nFOR COMMITTEE USE ONLY\nReviewed by: _____________\nConcession Approved: Yes [ ] No [ ]\nConcession %: ____________\nEffective From: ___________\nAuthorised by: ___________' },
+        ]
+      },
+      { id:21, title:'MDCAT Entry Test Preparation Guide', desc:'Complete strategy guide for MDCAT aspirants', cat:'entrytest', subject:'biology', classLevel:'entrytest', type:'pdf', icon:'fa-bullseye', size:'14.6 MB', updated:'Mar 2025', downloads:4600, rating:4.9, reviews:432, difficulty:'hard', badge:'hot', teacher:'Dr. Hina Baig', chapters:6,
+        topics:['Exam Pattern & Strategy','Biology High-Yield Topics','Chemistry Key Reactions','Physics Formulas for MDCAT','English MCQs','Logical Reasoning Practice'],
+        desc2:'The ultimate MDCAT preparation guide with exam strategies, high-yield topics, and practice questions.',
+        content: [
+          { heading: 'MDCAT Strategy Guide — How to Score 170+', body: 'EXAM PATTERN:\n- Total 200 MCQs | Time: 3.5 hours\n- Biology: 68 | Chemistry: 54 | Physics: 54 | English: 18 | Logical: 6\n- No negative marking\n- Computer-based test\n\nTIME MANAGEMENT:\n- Biology: 1 min/question = 68 minutes\n- Chemistry: 50 seconds/question = 45 minutes\n- Physics: 50 seconds/question = 45 minutes\n- English + Logical: 30 seconds each = 12 + 3 minutes\n- Total used: ~173 min | Buffer: 37 min for revision\n\nHIGH-YIELD BIOLOGY TOPICS (attempt these first):\n1. Cell Biology — 5 marks\n2. Biological Molecules (Proteins, DNA, RNA) — 5 marks\n3. Genetics (Mendel, DNA replication, Protein synthesis) — 5 marks\n4. Human Physiology (especially Nervous system, Hormones) — 4 marks\n5. Immunity — 3 marks\n\nCOMMON MISTAKES TO AVOID:\n- Do NOT spend more than 2 minutes on any single MCQ\n- Do NOT leave Biology questions unanswered (no negative marking)\n- Always read all 4 options before selecting\n- In Chemistry, eliminate wrong options first\n- For Physics, check units and significant figures' },
+          { heading: 'Biology High-Yield MCQs', body: '1. Which organelle is called the "powerhouse of the cell"?\n   Answer: Mitochondria (produces ATP through cellular respiration)\n\n2. DNA is found in which part of the cell?\n   Answer: Nucleus (also in mitochondria and chloroplast)\n\n3. The process of protein synthesis occurs at:\n   Answer: Ribosomes (translation of mRNA)\n\n4. Which blood cells do NOT have a nucleus?\n   Answer: Erythrocytes (Red Blood Cells / RBCs)\n\n5. The enzyme that unwinds DNA during replication:\n   Answer: Helicase\n\n6. ABO blood groups are determined by:\n   Answer: Three alleles: Iᴬ, Iᴮ, i\n\n7. Photosynthesis occurs in which organelle?\n   Answer: Chloroplast (in thylakoid membrane)\n\n8. The functional unit of kidney:\n   Answer: Nephron\n\n9. Insulin is produced by:\n   Answer: Beta cells of Islets of Langerhans in pancreas\n\n10. Number of chromosomes in human body cell:\n    Answer: 46 chromosomes (23 pairs)' },
+        ]
+      },
+      { id:22, title:'ECAT Entry Test Preparation Guide', desc:'UET ECAT full preparation with practice tests', cat:'entrytest', subject:'math', classLevel:'entrytest', type:'pdf', icon:'fa-bullseye', size:'12.1 MB', updated:'Feb 2025', downloads:3100, rating:4.8, reviews:267, difficulty:'hard', badge:'popular', teacher:'Engr. Kamran Ali', chapters:5,
+        topics:['Math Problem Sets','Physics Numericals','Engineering Drawing Basics','English Comprehension','Intelligence/IQ Section'],
+        desc2:'Full ECAT preparation guide covering all sections tested in UET entry exams.',
+        content: [
+          { heading: 'ECAT 2025 — Complete Guide', body: 'UET ECAT PATTERN:\nTotal: 100 MCQs | Time: 100 minutes\nMathematics: 40 questions\nPhysics: 30 questions\nEnglish: 10 questions\nIntelligence/IQ: 10 questions\nChemistry (optional for some programs): 10 questions\n\nMATH — MUST-DO TOPICS:\n1. Quadratic Equations & Inequalities\n2. Sequences & Series (AP, GP)\n3. Trigonometry (compound angles, graphs)\n4. Matrices & Determinants\n5. Differentiation & Integration\n6. Coordinate Geometry (lines, circles)\n7. Probability & Statistics\n8. Complex Numbers\n9. Vectors (2D and 3D)\n10. Permutations & Combinations\n\nPHYSICS — HIGH-YIELD NUMERICALS:\n1. Projectile Motion\n2. Circular Motion\n3. Work, Energy, Power\n4. Fluid Mechanics\n5. Electric Circuits (Ohm\'s Law, Kirchhoff\'s Laws)\n6. Electromagnetic Induction\n7. Optics (refraction, mirrors, lenses)\n8. Nuclear Physics (half-life, radioactive decay)' },
+          { heading: 'IQ Practice Questions', body: 'PATTERN RECOGNITION:\nQ1. What comes next? 2, 4, 8, 16, ___\nAnswer: 32 (each term × 2)\n\nQ2. What comes next? 1, 4, 9, 16, 25, ___\nAnswer: 36 (perfect squares: 1², 2², 3², 4², 5², 6²)\n\nQ3. Find the odd one out: Apple, Mango, Potato, Banana\nAnswer: Potato (vegetable, others are fruits)\n\nANALOGIES:\nQ4. Doctor : Hospital :: Teacher : ___\nAnswer: School\n\nQ5. Fish : Water :: Bird : ___\nAnswer: Air\n\nNUMBER SERIES:\nQ6. 3, 6, 11, 18, 27, ___\nAnswer: 38 (differences: 3, 5, 7, 9, 11...)\n\nQ7. 100, 90, 81, 73, 66, ___\nAnswer: 60 (differences: 10, 9, 8, 7, 6...)' },
+        ]
+      },
+      { id:23, title:'SAT Preparation Notes 2025', desc:'Math, Reading, Writing & Language complete notes', cat:'entrytest', subject:'math', classLevel:'ielts', type:'pdf', icon:'fa-bullseye', size:'10.5 MB', updated:'Jan 2025', downloads:890, rating:4.7, reviews:78, difficulty:'hard', badge:'new', teacher:'Miss Aisha Rehman', chapters:4,
+        topics:['SAT Math — Heart of Algebra','SAT Math — Problem Solving','SAT Reading','SAT Writing & Language'],
+        desc2:'Comprehensive SAT prep notes with strategies and practice questions for Math, Reading, and Writing.',
+        content: [
+          { heading: 'SAT Math — Heart of Algebra', body: 'SCORE: 800 | TIME: 80 minutes (calculator) + 55 minutes (no calculator)\n\nHeart of Algebra (33%):\n1. Linear equations: 2x + 3 = 7 → x = 2\n2. Systems of equations: x + y = 5 and x - y = 1 → x=3, y=2\n3. Inequalities: Solve and graph on number line\n4. Interpreting graphs of linear functions\n\nProblem Solving & Data Analysis (29%):\n1. Ratios and proportions\n2. Percentages: Percent change = (new-old)/old × 100\n3. Reading graphs, charts, and tables\n4. Statistics: mean, median, mode, range\n5. Probability\n\nPassport to Advanced Math (28%):\n1. Quadratic equations\n2. Polynomial expressions\n3. Exponential functions\n4. Radical equations\n\nAdditional Topics (10%):\n1. Geometry (area, volume, angles)\n2. Trigonometry basics\n3. Complex numbers' },
+          { heading: 'SAT Reading & Writing Strategies', body: 'READING TEST: 52 questions | 65 minutes\nPassage types: Literature, History/Social Studies, Science\n\nKey Strategies:\n1. Read the passage actively — underline key ideas\n2. Answer in passage order for easier reference\n3. For "best evidence" questions, always check line references\n4. For vocabulary-in-context: find the word, read the sentence, then substitute each option\n5. Main idea questions: look at first and last paragraph\n6. "Most closely means" questions: substitute options in context\n\nWRITING & LANGUAGE: 44 questions | 35 minutes\nTests: Grammar, usage, punctuation, style, organization\n\nCommon Grammar Rules:\n1. Subject-verb agreement\n2. Pronoun consistency\n3. Comma usage (no comma between subject and verb)\n4. Apostrophes: it\'s = it is / its = possession\n5. Colons: introduce a list or explanation\n6. Semicolons: join two related independent clauses\n\nSCORING:\n400–1600 total | 200–800 Math | 200–800 EBRW\nTarget for Pakistani universities: 1200+' },
+        ]
+      },
+      { id:24, title:'IELTS Complete Preparation Guide', desc:'Listening, Speaking, Reading, Writing — band 7+', cat:'english', subject:'english', classLevel:'ielts', type:'pdf', icon:'fa-language', size:'16.3 MB', updated:'Mar 2025', downloads:2200, rating:4.9, reviews:196, difficulty:'hard', badge:'trending', teacher:'Miss Aisha Rehman', chapters:4,
+        topics:['IELTS Listening Strategies','IELTS Reading Techniques','IELTS Writing Task 1 (Graphs/Letters)','IELTS Writing Task 2 (Essays)','IELTS Speaking Tips','Vocabulary for Band 7+','Common Grammar Mistakes'],
+        desc2:'Target Band 7+ with this comprehensive IELTS preparation guide covering all four modules.',
+        content: [
+          { heading: 'IELTS Overview & Band Descriptors', body: 'IELTS ACADEMIC FORMAT:\nListening: 30 minutes + 10 min transfer | 40 questions | Band 0–9\nReading: 60 minutes | 40 questions | Band 0–9\nWriting: 60 minutes (Task 1: 20min + Task 2: 40min) | Band 0–9\nSpeaking: 11–14 minutes (3 parts) | Band 0–9\n\nOVERALL BAND CALCULATION:\nAverage of all 4 modules (rounded to nearest 0.5)\n\nBAND DESCRIPTIONS:\nBand 9 — Expert User\nBand 8 — Very Good User\nBand 7 — Good User (University requirement for most countries)\nBand 6.5 — Competent User\nBand 6 — Modest User\nBand 5.5 — Limited User\n\nREQUIREMENTS (Pakistan):\nUK Universities: Overall 6.5 with no band below 6.0\nCanadian Universities: Overall 6.5–7.0\nAustralian Universities: Overall 6.5–7.5\nPakistan MDCAT: 5.5 overall' },
+          { heading: 'IELTS Writing Task 2 — Essay Guide', body: 'TASK 2: Write 250+ words | 40 minutes\nWeighting: 2/3 of Writing score\n\nESSAY TYPES:\n1. Opinion (Agree/Disagree): "To what extent do you agree or disagree?"\n2. Discussion: "Discuss both views and give your own opinion"\n3. Problem-Solution: "What are the problems? What solutions can be offered?"\n4. Advantages-Disadvantages: "Do advantages outweigh disadvantages?"\n5. Two-part question: "Why is this? What can be done about it?"\n\nESSAY STRUCTURE (Band 7+):\nParagraph 1 — Introduction (2-3 sentences):\n  • Paraphrase the question topic\n  • State your thesis/position clearly\n\nParagraph 2 — Body 1 (5-6 sentences):\n  • Topic sentence (main idea)\n  • Explanation\n  • Example\n  • Result/Effect\n\nParagraph 3 — Body 2 (5-6 sentences):\n  • Topic sentence (contrasting/additional idea)\n  • Explanation + Example\n\nParagraph 4 — Conclusion (2-3 sentences):\n  • Summarize main points\n  • Restate thesis\n  • (Optional) Future recommendation\n\nKEY VOCABULARY (Band 7+):\nInstead of "good" → beneficial, advantageous, constructive\nInstead of "bad" → detrimental, harmful, counterproductive\nInstead of "increase" → escalate, surge, rise sharply\nInstead of "show" → illustrate, demonstrate, reveal, indicate' },
+        ]
+      },
+      { id:25, title:'Spoken English Guide — Beginner to Advanced', desc:'Conversations, vocabulary, pronunciation tips', cat:'english', subject:'english', classLevel:'ielts', type:'docx', icon:'fa-microphone', size:'5.7 MB', updated:'Nov 2024', downloads:1600, rating:4.7, reviews:148, difficulty:'easy', badge:'', teacher:'Miss Aisha Rehman', chapters:8,
+        topics:['Basic Conversational English','Business English','Pronunciation Rules','Common Idioms & Phrases','Formal vs Informal English','Email Writing','Interview English','Presentation Skills'],
+        desc2:'A practical guide to improving spoken and written English for everyday, academic, and professional use.',
+        content: [
+          { heading: 'Common Conversational Phrases', body: 'GREETINGS:\nFormal: Good morning/afternoon/evening. How do you do?\nInformal: Hey! What\'s up? How are you doing?\nResponse: I\'m doing well, thank you. / Great, thanks for asking!\n\nINTRODUCING YOURSELF:\n"Hello, my name is [name]. I\'m from [city].\nI study [subject] at [institution].\nI\'m interested in [hobby/field]."\n\nASKING FOR HELP:\n"Excuse me, could you please help me with...?"\n"I\'m sorry to bother you, but..."\n"Would you mind if I asked you...?"\n\nEXPRESSING OPINIONS:\n"In my opinion..."\n"From my perspective..."\n"I believe that..."\n"As far as I\'m concerned..."\n"I\'d have to say that..."\n\nAGREEING & DISAGREEING:\nAgreeing: "That\'s a good point." "I couldn\'t agree more." "Absolutely!"\nDisagreeing politely: "I see your point, but..." "I\'m afraid I disagree..." "That\'s an interesting view, however..."' },
+          { heading: 'Business English & Interview Tips', body: 'INTERVIEW PHRASES:\n"Thank you for this opportunity."\n"I am particularly interested in this role because..."\n"In my previous experience, I have..."\n"My greatest strength is..."\n"I am eager to contribute to your team by..."\n"Could you tell me more about the growth opportunities?"\n\nCOMMON INTERVIEW QUESTIONS & MODEL ANSWERS:\n\nQ: Tell me about yourself.\nA: "I am a final-year [subject] student with a strong academic record. I have experience in [relevant skills]. I am passionate about [field] and I am looking to apply my knowledge in a professional environment."\n\nQ: What are your strengths?\nA: "I am a dedicated and organized individual. I have strong analytical skills and I work well under pressure. I am also a good team player and communicator."\n\nQ: Where do you see yourself in 5 years?\nA: "In five years, I see myself having grown professionally in this field, having taken on additional responsibilities, and making a meaningful contribution to the organization."' },
+        ]
+      },
+      { id:26, title:'Programming Fundamentals (C++) Notes', desc:'Variables, loops, functions, OOP concepts', cat:'notes', subject:'computer', classLevel:'inter', type:'docx', icon:'fa-code', size:'6.9 MB', updated:'Feb 2025', downloads:1300, rating:4.6, reviews:108, difficulty:'medium', badge:'new', teacher:'Mr. Hamza Tariq', chapters:9,
+        topics:['Introduction to C++','Variables & Data Types','Control Structures (if/for/while)','Functions','Arrays & Pointers','Structures','OOP: Classes & Objects','Inheritance & Polymorphism','File Handling'],
+        desc2:'Complete C++ programming notes for ICS students and beginners learning to code.',
+        content: [
+          { heading: 'C++ Fundamentals', body: '// Hello World Program\n#include<iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, World!" << endl;\n    return 0;\n}\n\nDATA TYPES:\nint age = 20;          // Integer (-2B to +2B)\nfloat gpa = 3.75;      // Decimal (6-7 digits)\ndouble pi = 3.14159;   // Decimal (15 digits)\nchar grade = \'A\';      // Single character\nbool passed = true;    // true or false\nstring name = "Ahmed"; // Text (needs #include<string>)\n\nINPUT / OUTPUT:\ncout << "Enter your name: ";   // Output\ncin >> name;                    // Input\ncout << "Hello, " << name;    // Output variable\n\nARITHMETIC OPERATORS:\n+  Addition\n-  Subtraction\n*  Multiplication\n/  Division (integer division if both ints)\n%  Modulus (remainder)\n++ Increment (i++ or ++i)\n-- Decrement (i-- or --i)' },
+          { heading: 'Control Structures & Loops', body: '// IF-ELSE STATEMENT\nif (marks >= 80) {\n    cout << "A Grade";\n} else if (marks >= 60) {\n    cout << "B Grade";\n} else if (marks >= 40) {\n    cout << "C Grade";\n} else {\n    cout << "Fail";\n}\n\n// FOR LOOP (count-controlled)\nfor (int i = 1; i <= 10; i++) {\n    cout << i << " ";\n}\n// Output: 1 2 3 4 5 6 7 8 9 10\n\n// WHILE LOOP (condition-controlled)\nint i = 1;\nwhile (i <= 5) {\n    cout << i * i << " ";\n    i++;\n}\n// Output: 1 4 9 16 25\n\n// DO-WHILE LOOP (runs at least once)\nint num;\ndo {\n    cout << "Enter positive number: ";\n    cin >> num;\n} while (num <= 0);' },
+          { heading: 'Functions & OOP Basics', body: '// FUNCTION DEFINITION\nint add(int a, int b) {\n    return a + b;\n}\n\n// FUNCTION CALL\nint result = add(5, 3);  // result = 8\n\n// ARRAYS\nint numbers[5] = {10, 20, 30, 40, 50};\ncout << numbers[0];  // Output: 10\n// Loop through array:\nfor (int i = 0; i < 5; i++) {\n    cout << numbers[i] << " ";\n}\n\n// CLASS (OOP)\nclass Student {\npublic:\n    string name;\n    int rollNo;\n    float marks;\n\n    void display() {\n        cout << "Name: " << name << endl;\n        cout << "Roll No: " << rollNo << endl;\n        cout << "Marks: " << marks << endl;\n    }\n};\n\n// OBJECT CREATION\nStudent s1;\ns1.name = "Ahmed";\ns1.rollNo = 101;\ns1.marks = 88.5;\ns1.display();' },
+        ]
+      },
+    ];
+
+    let favorites = JSON.parse(localStorage.getItem('ec_favorites') || '[]');
+    let activeCategory = 'all';
+    let searchTerm = '';
+
+    // ========== PDF GENERATOR ==========
+    function generateAndDownloadPDF(id, btnEl) {
+      const r = resources.find(x => x.id === id);
+      if (!r) return;
+
+      if (btnEl) {
+        btnEl.classList.add('btn-generating');
+        btnEl.innerHTML = '<i class="fa-solid fa-circle-notch spin me-1"></i>Generating...';
+      }
+
+      setTimeout(() => {
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+          const pageW = doc.internal.pageSize.getWidth();
+          const pageH = doc.internal.pageSize.getHeight();
+          const margin = 20;
+          const usableW = pageW - margin * 2;
+
+          // --- HEADER ---
+          doc.setFillColor(10, 38, 71);
+          doc.rect(0, 0, pageW, 38, 'F');
+          doc.setFontSize(18);
+          doc.setTextColor(255, 183, 3);
+          doc.setFont('helvetica', 'bold');
+          doc.text('EXCELENT COUCHING CLASSES', pageW / 2, 14, { align: 'center' });
+          doc.setFontSize(10);
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'normal');
+          doc.text('Karachi, Pakistan | +92 300 123 4567 | excelentcouching.com', pageW / 2, 22, { align: 'center' });
+
+          // Title bar
+          doc.setFillColor(20, 66, 114);
+          doc.rect(0, 32, pageW, 12, 'F');
+          doc.setFontSize(12);
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.text(r.title, pageW / 2, 40, { align: 'center' });
+
+          let y = 52;
+
+          // --- META INFO BOX ---
+          doc.setFillColor(245, 247, 250);
+          doc.roundedRect(margin, y, usableW, 28, 3, 3, 'F');
+          doc.setFontSize(9);
+          doc.setTextColor(74, 90, 106);
+          doc.setFont('helvetica', 'normal');
+          doc.text(`Teacher: ${r.teacher}`, margin + 5, y + 8);
+          doc.text(`Subject: ${r.cat.toUpperCase()}`, margin + 5, y + 15);
+          doc.text(`Chapters: ${r.chapters}`, margin + 5, y + 22);
+          doc.text(`File Size: ${r.size}`, margin + usableW / 2, y + 8);
+          doc.text(`Last Updated: ${r.updated}`, margin + usableW / 2, y + 15);
+          doc.text(`Downloads: ${r.downloads.toLocaleString()}+`, margin + usableW / 2, y + 22);
+          y += 34;
+
+          // --- TOPICS COVERED ---
+          doc.setFillColor(10, 38, 71);
+          doc.rect(margin, y, usableW, 8, 'F');
+          doc.setFontSize(10);
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.text('TOPICS COVERED', margin + 4, y + 5.5);
+          y += 12;
+
+          doc.setFontSize(9);
+          doc.setTextColor(50, 50, 50);
+          doc.setFont('helvetica', 'normal');
+          const topicsPerRow = 2;
+          for (let i = 0; i < r.topics.length; i += topicsPerRow) {
+            const t1 = r.topics[i] ? `• ${r.topics[i]}` : '';
+            const t2 = r.topics[i + 1] ? `• ${r.topics[i + 1]}` : '';
+            doc.text(t1, margin + 4, y);
+            if (t2) doc.text(t2, margin + usableW / 2, y);
+            y += 6;
+          }
+          y += 6;
+
+          // --- CONTENT SECTIONS ---
+          for (const section of r.content) {
+            if (y > pageH - 35) {
+              doc.addPage();
+              y = 20;
+            }
+
+            // Section heading
+            doc.setFillColor(20, 66, 114);
+            doc.rect(margin, y, usableW, 8, 'F');
+            doc.setFontSize(10);
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            const headingLines = doc.splitTextToSize(section.heading, usableW - 8);
+            doc.text(headingLines[0], margin + 4, y + 5.5);
+            y += 12;
+
+            // Section body
+            doc.setFontSize(9);
+            doc.setTextColor(40, 40, 40);
+            doc.setFont('helvetica', 'normal');
+            const bodyLines = doc.splitTextToSize(section.body, usableW - 8);
+
+            for (const line of bodyLines) {
+              if (y > pageH - 20) {
+                doc.addPage();
+                y = 20;
+              }
+              doc.text(line, margin + 4, y);
+              y += 5.5;
+            }
+            y += 6;
+          }
+
+          // --- FOOTER on each page ---
+          const totalPages = doc.getNumberOfPages();
+          for (let p = 1; p <= totalPages; p++) {
+            doc.setPage(p);
+            doc.setFillColor(10, 38, 71);
+            doc.rect(0, pageH - 12, pageW, 12, 'F');
+            doc.setFontSize(8);
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'normal');
+            doc.text('© 2026 Excelent Couching Classes — Free Study Resource', margin, pageH - 4.5);
+            doc.text(`Page ${p} of ${totalPages}`, pageW - margin, pageH - 4.5, { align: 'right' });
+          }
+
+          const filename = r.title.replace(/[^a-zA-Z0-9 ]/g, '').replace(/\s+/g, '-').toLowerCase() + '.pdf';
+          doc.save(filename);
+          addToRecent(r.title + ' (PDF)');
+          showToast('✅ PDF Downloaded: ' + r.title);
+        } catch(e) {
+          console.error(e);
+          showToast('❌ Error generating PDF. Please try again.');
+        }
+
+        if (btnEl) {
+          btnEl.classList.remove('btn-generating');
+          btnEl.innerHTML = '<i class="fa-solid fa-file-pdf me-1"></i>Download PDF';
+        }
+      }, 80);
+    }
+
+    // ========== DOCX GENERATOR ==========
+    async function generateAndDownloadDOCX(id, btnEl) {
+      const r = resources.find(x => x.id === id);
+      if (!r) return;
+
+      if (btnEl) {
+        btnEl.classList.add('btn-generating');
+        btnEl.innerHTML = '<i class="fa-solid fa-circle-notch spin me-1"></i>Generating...';
+      }
+
+      try {
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, BorderStyle, Table, TableRow, TableCell, WidthType, ShadingType } = docx;
+
+        const children = [];
+
+        // Title
+        children.push(new Paragraph({
+          children: [new TextRun({ text: 'EXCELENT COUCHING CLASSES', bold: true, size: 36, color: '0A2647' })],
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 100 }
+        }));
+        children.push(new Paragraph({
+          children: [new TextRun({ text: 'Karachi, Pakistan | +92 300 123 4567 | excelentcouching.com', size: 18, color: '444444' })],
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 200 }
+        }));
+        children.push(new Paragraph({
+          children: [new TextRun({ text: r.title, bold: true, size: 30, color: '0A2647' })],
+          heading: HeadingLevel.HEADING_1,
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 120 }
+        }));
+        children.push(new Paragraph({
+          children: [new TextRun({ text: r.desc, size: 22, italics: true, color: '555555' })],
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 300 }
+        }));
+
+        // Meta info
+        children.push(new Paragraph({
+          children: [new TextRun({ text: 'RESOURCE INFORMATION', bold: true, size: 24, color: 'FFFFFF' })],
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 100, after: 100 }
+        }));
+
+        const metaItems = [
+          `Teacher: ${r.teacher}`,
+          `Subject: ${r.cat.toUpperCase()}`,
+          `Chapters: ${r.chapters}`,
+          `File Size: ${r.size}`,
+          `Last Updated: ${r.updated}`,
+          `Downloads: ${r.downloads.toLocaleString()}+`,
+          `Difficulty: ${r.difficulty.charAt(0).toUpperCase() + r.difficulty.slice(1)}`,
+          `Rating: ${r.rating}/5 (${r.reviews} reviews)`,
+        ];
+        for (const item of metaItems) {
+          children.push(new Paragraph({
+            children: [new TextRun({ text: '  ' + item, size: 20 })],
+            spacing: { after: 80 }
+          }));
+        }
+
+        // Topics
+        children.push(new Paragraph({
+          children: [new TextRun({ text: 'TOPICS COVERED', bold: true, size: 24, color: '0A2647' })],
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 200, after: 100 }
+        }));
+        for (const topic of r.topics) {
+          children.push(new Paragraph({
+            children: [new TextRun({ text: '• ' + topic, size: 20 })],
+            spacing: { after: 80 }
+          }));
+        }
+
+        // Description
+        children.push(new Paragraph({
+          children: [new TextRun({ text: 'DESCRIPTION', bold: true, size: 24, color: '0A2647' })],
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 200, after: 100 }
+        }));
+        children.push(new Paragraph({
+          children: [new TextRun({ text: r.desc2, size: 20 })],
+          spacing: { after: 200 }
+        }));
+
+        // Content sections
+        for (const section of r.content) {
+          children.push(new Paragraph({
+            children: [new TextRun({ text: section.heading, bold: true, size: 26, color: '144272' })],
+            heading: HeadingLevel.HEADING_2,
+            spacing: { before: 300, after: 120 }
+          }));
+
+          const lines = section.body.split('\n');
+          for (const line of lines) {
+            children.push(new Paragraph({
+              children: [new TextRun({ text: line || ' ', size: 20, font: 'Courier New' })],
+              spacing: { after: 60 }
+            }));
+          }
+        }
+
+        // Footer paragraph
+        children.push(new Paragraph({
+          children: [new TextRun({ text: '─'.repeat(80), size: 16, color: 'CCCCCC' })],
+          spacing: { before: 400, after: 100 }
+        }));
+        children.push(new Paragraph({
+          children: [new TextRun({ text: '© 2026 Excelent Couching Classes — Free Study Resource | Karachi, Pakistan', size: 16, color: '888888', italics: true })],
+          alignment: AlignmentType.CENTER
+        }));
+
+        const doc2 = new Document({
+          styles: {
+            default: {
+              heading1: { run: { color: '0A2647', bold: true } },
+              heading2: { run: { color: '144272', bold: true } }
+            }
+          },
+          sections: [{ properties: {}, children }]
+        });
+
+        const blob = await Packer.toBlob(doc2);
+        const filename = r.title.replace(/[^a-zA-Z0-9 ]/g, '').replace(/\s+/g, '-').toLowerCase() + '.docx';
+        saveAs(blob, filename);
+        addToRecent(r.title + ' (DOCX)');
+        showToast('✅ DOCX Downloaded: ' + r.title);
+      } catch(e) {
+        console.error(e);
+        showToast('❌ Error generating DOCX. Please try again.');
+      }
+
+      if (btnEl) {
+        btnEl.classList.remove('btn-generating');
+        btnEl.innerHTML = '<i class="fa-solid fa-file-word me-1"></i>Download DOCX';
+      }
+    }
+
+    // ========== RENDER CARDS ==========
+    function renderCards(data) {
+      const grid = document.getElementById('downloadsGrid');
+      const empty = document.getElementById('emptyState');
+      if (data.length === 0) { grid.innerHTML = ''; empty.classList.remove('d-none'); document.getElementById('resultCount').textContent = 'No resources found'; return; }
+      empty.classList.add('d-none');
+      document.getElementById('resultCount').textContent = `Showing ${data.length} resource${data.length !== 1 ? 's' : ''}`;
+
+      grid.innerHTML = data.map(r => {
+        const badgeHtml = r.badge === 'trending' ? '<span class="badge-trending"><i class="fa-solid fa-arrow-trend-up me-1"></i>Trending</span>'
+          : r.badge === 'popular' ? '<span class="badge-popular"><i class="fa-solid fa-star me-1"></i>Popular</span>'
+          : r.badge === 'new' ? '<span class="badge-new"><i class="fa-solid fa-sparkles me-1"></i>New</span>'
+          : r.badge === 'hot' ? '<span class="badge-hot"><i class="fa-solid fa-fire me-1"></i>Hot</span>' : '';
+        const isFav = favorites.includes(r.id);
+        const stars = '★'.repeat(Math.round(r.rating)) + '☆'.repeat(5 - Math.round(r.rating));
+        const typeColor = r.type === 'pdf' ? '#ef4444' : '#2563eb';
+        const typeBadge = `<span style="background:${typeColor};color:white;font-size:0.7rem;padding:2px 8px;border-radius:10px;font-weight:700">${r.type.toUpperCase()}</span>`;
+        const progressPct = Math.min(100, Math.round(r.downloads / 60));
+        return `
+        <div class="col-12 dl-item mb-3" data-cat="${r.cat}" data-subject="${r.subject}" data-class="${r.classLevel}" data-type="${r.type}" data-id="${r.id}" data-aos="fade-up">
+          <div class="download-card">
+            <div class="file-icon"><i class="fa-solid ${r.icon}"></i></div>
+            <div class="file-info">
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                <h5 class="mb-0">${highlightText(r.title)}</h5>
+                <div class="d-flex align-items-center gap-1">${badgeHtml}</div>
+              </div>
+              <p>${highlightText(r.desc)}</p>
+              <div class="file-meta">
+                ${typeBadge}
+                <span><i class="fa-solid fa-hard-drive me-1"></i>${r.size}</span>
+                <span><i class="fa-solid fa-user-tie me-1"></i>${r.teacher}</span>
+                <span><i class="fa-regular fa-clock me-1"></i>${r.updated}</span>
+                <span class="stars">${stars}</span>
+                <span class="dl-count"><i class="fa-solid fa-download me-1"></i>${r.downloads.toLocaleString()}</span>
+              </div>
+              <div class="dl-progress mt-2"><div class="dl-progress-bar" style="width:${progressPct}%"></div></div>
+            </div>
+            <div class="file-actions">
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${r.id}, this)" title="${isFav ? 'Remove from favorites' : 'Add to favorites'}"><i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i></button>
+              <button class="btn-download ripple" onclick="generateAndDownloadPDF(${r.id}, this)"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+              <button class="btn-details ripple" onclick="openModal(${r.id})"><i class="fa-solid fa-circle-info me-1"></i>Details</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.ripple').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const span = document.createElement('span');
+          span.className = 'ripple-effect';
+          span.style.left = (e.offsetX || 50) + 'px';
+          span.style.top = (e.offsetY || 50) + 'px';
+          this.appendChild(span);
+          setTimeout(() => span.remove(), 700);
+        });
+      });
+    }
+
+    function highlightText(text) {
+      if (!searchTerm) return text;
+      const re = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+      return text.replace(re, '<mark class="highlight">$1</mark>');
+    }
+
+    // ========== FILTER ==========
+    function getFilteredData() {
+      const subj = document.getElementById('filterSubject').value;
+      const cls = document.getElementById('filterClass').value;
+      const typ = document.getElementById('filterType').value;
+      return resources.filter(r => {
+        const matchCat = activeCategory === 'all' || r.cat === activeCategory;
+        const matchSubj = subj === 'all' || r.subject === subj || r.subject === 'all';
+        const matchCls = cls === 'all' || r.classLevel === cls || r.classLevel === 'all';
+        const matchType = typ === 'all' || r.type === typ;
+        const matchSearch = !searchTerm || r.title.toLowerCase().includes(searchTerm.toLowerCase()) || r.desc.toLowerCase().includes(searchTerm.toLowerCase()) || r.topics.some(t => t.toLowerCase().includes(searchTerm.toLowerCase()));
+        return matchCat && matchSubj && matchCls && matchType && matchSearch;
+      });
+    }
+    function applyFilters() { renderCards(getFilteredData()); }
+
+    $(document).ready(function () {
+      $('.cat-tab').on('click', function () {
+        $('.cat-tab').removeClass('active');
+        $(this).addClass('active');
+        activeCategory = $(this).data('cat');
+        applyFilters();
+      });
+    });
+
+    function filterByQuickCat(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.cat-tab').forEach(t => { if (t.dataset.cat === cat) t.classList.add('active'); });
+      document.querySelectorAll('.cat-box').forEach(b => b.classList.remove('active'));
+      applyFilters();
+      document.getElementById('downloadsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleSearch(input) {
+      searchTerm = input.value.trim();
+      document.getElementById('searchClear').style.display = searchTerm ? 'block' : 'none';
+      applyFilters();
+    }
+    function clearSearch() {
+      searchTerm = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClear').style.display = 'none';
+      applyFilters();
+    }
+    function setSearch(term) {
+      document.getElementById('searchInput').value = term;
+      searchTerm = term;
+      document.getElementById('searchClear').style.display = 'block';
+      activeCategory = 'all';
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === 'all'));
+      applyFilters();
+      document.getElementById('downloadsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function addToRecent(title) {
+      const list = document.getElementById('recentList');
+      const item = document.createElement('div');
+      item.className = 'recent-item';
+      item.innerHTML = `<i class="fa-solid fa-file-pdf"></i><div><strong>${title}</strong><br><small style="color:var(--gray-mid)">Just now</small></div>`;
+      list.prepend(item);
+      if (list.children.length > 5) list.removeChild(list.lastChild);
+    }
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.style.cssText = 'position:fixed;bottom:90px;right:30px;background:var(--primary);color:white;padding:12px 20px;border-radius:50px;font-size:0.85rem;font-family:Poppins,sans-serif;z-index:9999;box-shadow:0 6px 20px rgba(10,38,71,0.3);transition:opacity 0.4s;';
+      t.textContent = msg; document.body.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 3000);
+    }
+
+    function toggleFav(id, btn) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        btn.classList.remove('active'); btn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+        showToast('Removed from favorites');
+      } else {
+        favorites.push(id);
+        btn.classList.add('active'); btn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+        showToast('❤️ Added to favorites!');
+      }
+      localStorage.setItem('ec_favorites', JSON.stringify(favorites));
+    }
+
+    function toggleFavById(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+        showToast('Removed from favorites');
+      } else {
+        favorites.push(id);
+        showToast('❤️ Added to favorites!');
+      }
+      localStorage.setItem('ec_favorites', JSON.stringify(favorites));
+      applyFilters();
+    }
+
+    // ========== MODAL ==========
+    function openModal(id) {
+      const r = resources.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('modalTitle').textContent = r.title;
+      document.getElementById('modalSubtitle').textContent = r.desc;
+
+      const badgeHtml = r.badge === 'trending' ? '<span class="badge-trending me-1"><i class="fa-solid fa-arrow-trend-up me-1"></i>Trending</span>'
+        : r.badge === 'popular' ? '<span class="badge-popular me-1"><i class="fa-solid fa-star me-1"></i>Popular</span>'
+        : r.badge === 'new' ? '<span class="badge-new me-1"><i class="fa-solid fa-sparkles me-1"></i>New</span>'
+        : r.badge === 'hot' ? '<span class="badge-hot me-1"><i class="fa-solid fa-fire me-1"></i>Hot</span>' : '';
+      document.getElementById('modalBadges').innerHTML = badgeHtml;
+
+      const diffClass = r.difficulty === 'easy' ? 'diff-easy' : r.difficulty === 'medium' ? 'diff-medium' : 'diff-hard';
+      const diffLabel = r.difficulty.charAt(0).toUpperCase() + r.difficulty.slice(1);
+
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="detail-row"><i class="fa-solid fa-user-tie"></i><span class="detail-label">Teacher:</span><span class="detail-val">${r.teacher}</span></div>
+        <div class="detail-row"><i class="fa-solid fa-book"></i><span class="detail-label">Chapters:</span><span class="detail-val">${r.chapters} chapters</span></div>
+        <div class="detail-row"><i class="fa-solid fa-file"></i><span class="detail-label">File Type:</span><span class="detail-val">${r.type.toUpperCase()}</span></div>
+        <div class="detail-row"><i class="fa-solid fa-hard-drive"></i><span class="detail-label">File Size:</span><span class="detail-val">${r.size}</span></div>
+        <div class="detail-row"><i class="fa-regular fa-clock"></i><span class="detail-label">Last Updated:</span><span class="detail-val">${r.updated}</span></div>
+        <div class="detail-row"><i class="fa-solid fa-download"></i><span class="detail-label">Downloads:</span><span class="detail-val">${r.downloads.toLocaleString()} students</span></div>
+        <div class="detail-row"><i class="fa-solid fa-gauge-high"></i><span class="detail-label">Difficulty:</span><span class="diff-badge ${diffClass}">${diffLabel}</span></div>
+        <div class="detail-row"><i class="fa-solid fa-align-left"></i><span class="detail-label">Description:</span></div>
+        <p style="font-size:0.85rem;color:var(--gray-mid);margin-top:4px;">${r.desc2}</p>
+      `;
+
+      document.getElementById('modalTopics').innerHTML = r.topics.map(t => `<span class="topic-tag">${t}</span>`).join('');
+
+      const stars = '★'.repeat(Math.round(r.rating)) + '☆'.repeat(5 - Math.round(r.rating));
+      document.getElementById('modalStars').textContent = stars;
+      document.getElementById('modalRating').textContent = r.rating;
+      document.getElementById('modalReviews').textContent = `(${r.reviews} reviews)`;
+
+      const modalBtnsDiv = document.getElementById('modalDownloadBtns');
+      modalBtnsDiv.innerHTML = `
+        <button id="mdPdfBtn" class="btn-modal-dl btn-modal-pdf ripple"><i class="fa-solid fa-file-pdf me-1"></i>Download PDF</button>
+        <button id="mdDocxBtn" class="btn-modal-dl btn-modal-docx ripple"><i class="fa-solid fa-file-word me-1"></i>Download DOCX</button>
+        <button class="btn-modal-dl btn-modal-preview ripple" onclick="showToast('📄 Preview: Download the file to view full content.')"><i class="fa-solid fa-eye me-1"></i>Preview File</button>
+        <button class="btn-modal-dl btn-modal-save ripple" onclick="toggleFavById(${r.id})"><i class="fa-solid fa-bookmark me-1"></i>Save to Favorites</button>
+      `;
+
+      document.getElementById('mdPdfBtn').addEventListener('click', function() {
+        generateAndDownloadPDF(r.id, this);
+      });
+      document.getElementById('mdDocxBtn').addEventListener('click', function() {
+        generateAndDownloadDOCX(r.id, this);
+      });
+
+      document.getElementById('modalMainDl').onclick = function() {
+        generateAndDownloadPDF(r.id, this);
+        this.innerHTML = '<i class="fa-solid fa-circle-notch spin me-1"></i>Generating...';
+        setTimeout(() => { this.innerHTML = '<i class="fa-solid fa-download me-1"></i>Download PDF'; }, 3000);
+      };
+
+      const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+      modal.show();
+    }
+
+    // ========== DARK MODE ==========
+    function toggleDark() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const newTheme = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('ec_theme', newTheme);
+      document.getElementById('darkIcon').className = isDark ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      document.getElementById('darkLabel').textContent = isDark ? 'Dark' : 'Light';
+    }
+    (function() {
+      const saved = localStorage.getItem('ec_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('darkIcon').className = 'fa-solid fa-sun';
+        document.getElementById('darkLabel').textContent = 'Light';
+      }
+    })();
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backToTop');
+      window.scrollY > 400 ? btn.classList.add('show') : btn.classList.remove('show');
+    });
+
+    function animateCounters() {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        let current = 0; const step = target / 60;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.floor(current).toLocaleString() + (target >= 1000 ? '+' : target === 98 ? '%' : '+');
+          if (current >= target) clearInterval(timer);
+        }, 25);
+      });
+    }
+    const statsObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.disconnect(); } });
+    }, { threshold: 0.3 });
+    statsObs.observe(document.querySelector('.stats-section'));
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[title]').forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover', placement: 'top' }));
+    });
+
+    renderCards(resources);
+  </script>
+</body>
+</html>
